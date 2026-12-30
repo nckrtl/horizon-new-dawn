@@ -1,0 +1,355 @@
+revision: 16f2d8be3631d3d514ed9e653b5e664cab914a0c
+started:  2026-12-30T15:02:16Z
+$ composer install --no-interaction --no-progress --prefer-dist --no-cache
+
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 170 installs, 0 updates, 0 removals
+As there is no 'unzip' nor '7z' command installed zip files are being unpacked using the PHP zip extension.
+This may cause invalid reports of corrupted archives. Besides, any UNIX permissions (e.g. executable) defined in the archives will be lost.
+Installing 'unzip' or '7z' (21.01+) may remediate them.
+  - Downloading pestphp/pest-plugin (v4.0.0)
+  - Downloading revolt/event-loop (v1.1.0)
+  - Downloading symfony/polyfill-ctype (v1.37.0)
+  - Downloading daverandom/libdns (v2.1.0)
+  - Downloading amphp/serialization (v1.1.0)
+  - Downloading amphp/amp (v3.1.3)
+  - Downloading amphp/pipeline (v1.2.7)
+  - Downloading amphp/sync (v2.3.1)
+  - Downloading amphp/parser (v1.1.1)
+  - Downloading amphp/byte-stream (v2.1.4)
+  - Downloading amphp/process (v2.1.2)
+  - Downloading amphp/cache (v2.0.1)
+  - Downloading amphp/dns (v2.4.2)
+  - Downloading psr/http-message (2.0)
+  - Downloading league/uri-interfaces (7.10.1)
+  - Downloading psr/http-factory (1.1.0)
+  - Downloading symfony/polyfill-mbstring (v1.44.1)
+  - Downloading league/uri (7.10.1)
+  - Downloading league/uri-components (7.10.1)
+  - Downloading kelunik/certificate (v1.1.3)
+  - Downloading amphp/socket (v2.4.2)
+  - Downloading amphp/hpack (v3.2.3)
+  - Downloading amphp/http (v2.1.2)
+  - Downloading amphp/http-client (v5.3.8)
+  - Downloading amphp/websocket (v2.0.5)
+  - Downloading symfony/process (v8.2.3)
+  - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
+  - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
+  - Downloading symfony/string (v8.2.3)
+  - Downloading symfony/deprecation-contracts (v3.8.1)
+  - Downloading psr/container (2.0.2)
+  - Downloading symfony/service-contracts (v3.8.1)
+  - Downloading symfony/polyfill-php85 (v1.44.0)
+  - Downloading symfony/console (v8.2.3)
+  - Downloading sebastian/environment (8.1.2)
+  - Downloading staabm/side-effects-detector (1.0.6)
+  - Downloading sebastian/version (6.0.2)
+  - Downloading sebastian/type (6.0.4)
+  - Downloading sebastian/recursion-context (7.0.1)
+  - Downloading sebastian/object-reflector (5.0.0)
+  - Downloading sebastian/object-enumerator (7.0.0)
+  - Downloading sebastian/global-state (8.0.5)
+  - Downloading sebastian/exporter (7.0.3)
+  - Downloading sebastian/diff (7.0.2)
+  - Downloading sebastian/comparator (7.1.9)
+  - Downloading sebastian/cli-parser (4.2.1)
+  - Downloading phpunit/php-timer (8.0.0)
+  - Downloading phpunit/php-text-template (5.0.1)
+  - Downloading phpunit/php-invoker (6.0.0)
+  - Downloading phpunit/php-file-iterator (6.0.2)
+  - Downloading theseer/tokenizer (2.0.1)
+  - Downloading nikic/php-parser (v5.10.0)
+  - Downloading sebastian/lines-of-code (4.0.1)
+  - Downloading sebastian/complexity (5.0.1)
+  - Downloading phpunit/php-code-coverage (12.5.12)
+  - Downloading phar-io/version (3.2.1)
+  - Downloading phar-io/manifest (2.0.4)
+  - Downloading myclabs/deep-copy (1.14.0)
+  - Downloading phpunit/phpunit (12.5.33)
+  - Downloading jean85/pretty-package-versions (2.1.1)
+  - Downloading fidry/cpu-core-counter (1.5.0)
+  - Downloading brianium/paratest (v7.20.0)
+  - Downloading psr/log (3.0.2)
+  - Downloading composer/pcre (3.4.0)
+  - Downloading composer/xdebug-handler (3.1.1)
+  - Downloading doctrine/deprecations (1.2.0)
+  - Downloading doctrine/inflector (2.1.1)
+  - Downloading doctrine/lexer (3.0.3)
+  - Downloading dragonmantank/cron-expression (v3.6.1)
+  - Downloading filp/whoops (2.19.5)
+  - Downloading symfony/polyfill-deepclone (v1.44.1)
+  - Downloading symfony/http-foundation (v8.2.3)
+  - Downloading fruitcake/php-cors (v1.4.0)
+  - Downloading guzzlehttp/promises (3.3.0)
+  - Downloading symfony/polyfill-php82 (v1.43.0)
+  - Downloading symfony/polyfill-php80 (v1.43.0)
+  - Downloading guzzlehttp/psr7 (3.8.0)
+  - Downloading guzzlehttp/uri-template (v2.0.1)
+  - Downloading hamcrest/hamcrest-php (v3.0.0)
+  - Downloading voku/portable-ascii (2.1.2)
+  - Downloading phpoption/phpoption (1.10.0)
+  - Downloading graham-campbell/result-type (v1.2.0)
+  - Downloading vlucas/phpdotenv (v5.8.1)
+  - Downloading symfony/css-selector (v8.2.3)
+  - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
+  - Downloading symfony/var-dumper (v8.2.3)
+  - Downloading symfony/uid (v8.2.3)
+  - Downloading symfony/routing (v8.2.3)
+  - Downloading symfony/polyfill-php86 (v1.44.1)
+  - Downloading symfony/polyfill-php84 (v1.43.0)
+  - Downloading symfony/polyfill-intl-idn (v1.43.0)
+  - Downloading symfony/mime (v8.2.3)
+  - Downloading psr/event-dispatcher (1.0.0)
+  - Downloading symfony/event-dispatcher-contracts (v3.8.1)
+  - Downloading symfony/event-dispatcher (v8.2.1)
+  - Downloading egulias/email-validator (4.0.7)
+  - Downloading symfony/mailer (v8.2.3)
+  - Downloading symfony/error-handler (v8.2.3)
+  - Downloading symfony/http-kernel (v8.2.3)
+  - Downloading symfony/finder (v8.2.3)
+  - Downloading ramsey/collection (2.1.1)
+  - Downloading brick/math (1.0.0)
+  - Downloading ramsey/uuid (4.10.0)
+  - Downloading psr/simple-cache (3.0.0)
+  - Downloading nunomaduro/termwind (v2.4.1)
+  - Downloading symfony/translation-contracts (v3.8.1)
+  - Downloading symfony/translation (v8.2.3)
+  - Downloading symfony/polyfill-time (v1.42.0)
+  - Downloading psr/clock (1.0.0)
+  - Downloading symfony/clock (v8.2.3)
+  - Downloading carbonphp/carbon-doctrine-types (3.2.1)
+  - Downloading nesbot/carbon (3.17.0)
+  - Downloading monolog/monolog (3.14.0)
+  - Downloading league/mime-type-detection (1.17.0)
+  - Downloading league/flysystem-local (3.35.3)
+  - Downloading league/flysystem (3.36.0)
+  - Downloading nette/utils (v4.1.7)
+  - Downloading nette/schema (v1.4.0)
+  - Downloading dflydev/dot-access-data (v3.0.3)
+  - Downloading league/config (v1.2.0)
+  - Downloading league/commonmark (2.13.0)
+  - Downloading laravel/serializable-closure (v2.2.0)
+  - Downloading laravel/prompts (v0.3.29)
+  - Downloading psr/http-client (1.0.3)
+  - Downloading guzzlehttp/guzzle (8.9.1)
+  - Downloading laravel/framework (v13.50.0)
+  - Downloading inertiajs/inertia-laravel (v3.8.0)
+  - Downloading phpstan/phpstan (2.4.1)
+  - Downloading iamcal/sql-parser (v0.7)
+  - Downloading larastan/larastan (v3.16.0)
+  - Downloading symfony/polyfill-php83 (v1.44.1)
+  - Downloading composer/semver (3.6.2)
+  - Downloading orchestra/sidekick (v1.2.24)
+  - Downloading symfony/yaml (v8.2.3)
+  - Downloading laravel/roster (v1.1.1)
+  - Downloading laravel/mcp (v1.4.0)
+  - Downloading laravel/boost (v2.11.2)
+  - Downloading laravel/sentinel (v1.1.0)
+  - Downloading laravel/horizon (v5.52.0)
+  - Downloading laravel/pint (v1.33.0)
+  - Downloading phpstan/phpdoc-parser (2.6.1)
+  - Downloading laravel/wayfinder (v0.1.23)
+  - Downloading orchestra/canvas-core (v11.0.0)
+  - Downloading orchestra/testbench-core (v11.8.1)
+  - Downloading orchestra/canvas (v11.1.0)
+  - Downloading nunomaduro/collision (v8.10.0)
+  - Downloading psy/psysh (v0.12.24)
+  - Downloading laravel/tinker (v3.2.0)
+  - Downloading laravel/pail (v1.3.0)
+  - Downloading fakerphp/faker (v1.24.1)
+  - Downloading orchestra/workbench (v11.3.2)
+  - Downloading mockery/mockery (1.6.15)
+  - Downloading orchestra/testbench (v11.5.1)
+  - Downloading webmozart/assert (2.6.0)
+  - Downloading phpdocumentor/reflection-common (2.2.1)
+  - Downloading phpdocumentor/type-resolver (2.1.1)
+  - Downloading phpdocumentor/reflection-docblock (6.0.3)
+  - Downloading ta-tikoma/phpunit-architecture-test (0.8.7)
+  - Downloading pestphp/pest-plugin-arch (v4.0.2)
+  - Downloading pestphp/pest-plugin-profanity (v4.2.1)
+  - Downloading pestphp/pest-plugin-mutate (v4.0.1)
+  - Downloading pestphp/pest (v4.7.8)
+  - Downloading amphp/websocket-client (v2.0.2)
+  - Downloading amphp/http-server (v3.4.10)
+  - Downloading pestphp/pest-plugin-browser (v4.3.1)
+  - Downloading pestphp/pest-plugin-laravel (v4.1.0)
+  - Downloading predis/predis (v3.9.0)
+  - Downloading spatie/laravel-package-tools (1.93.3)
+  - Downloading spatie/php-structure-discoverer (2.5.0)
+  - Downloading spatie/laravel-data (4.24.1)
+  - Installing pestphp/pest-plugin (v4.0.0): Extracting archive
+  - Installing revolt/event-loop (v1.1.0): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+  - Installing daverandom/libdns (v2.1.0): Extracting archive
+  - Installing amphp/serialization (v1.1.0): Extracting archive
+  - Installing amphp/amp (v3.1.3): Extracting archive
+  - Installing amphp/pipeline (v1.2.7): Extracting archive
+  - Installing amphp/sync (v2.3.1): Extracting archive
+  - Installing amphp/parser (v1.1.1): Extracting archive
+  - Installing amphp/byte-stream (v2.1.4): Extracting archive
+  - Installing amphp/process (v2.1.2): Extracting archive
+  - Installing amphp/cache (v2.0.1): Extracting archive
+  - Installing amphp/dns (v2.4.2): Extracting archive
+  - Installing psr/http-message (2.0): Extracting archive
+  - Installing league/uri-interfaces (7.10.1): Extracting archive
+  - Installing psr/http-factory (1.1.0): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+  - Installing league/uri (7.10.1): Extracting archive
+  - Installing league/uri-components (7.10.1): Extracting archive
+  - Installing kelunik/certificate (v1.1.3): Extracting archive
+  - Installing amphp/socket (v2.4.2): Extracting archive
+  - Installing amphp/hpack (v3.2.3): Extracting archive
+  - Installing amphp/http (v2.1.2): Extracting archive
+  - Installing amphp/http-client (v5.3.8): Extracting archive
+  - Installing amphp/websocket (v2.0.5): Extracting archive
+  - Installing symfony/process (v8.2.3): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+  - Installing symfony/string (v8.2.3): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing psr/container (2.0.2): Extracting archive
+  - Installing symfony/service-contracts (v3.8.1): Extracting archive
+  - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+  - Installing symfony/console (v8.2.3): Extracting archive
+  - Installing sebastian/environment (8.1.2): Extracting archive
+  - Installing staabm/side-effects-detector (1.0.6): Extracting archive
+  - Installing sebastian/version (6.0.2): Extracting archive
+  - Installing sebastian/type (6.0.4): Extracting archive
+  - Installing sebastian/recursion-context (7.0.1): Extracting archive
+  - Installing sebastian/object-reflector (5.0.0): Extracting archive
+  - Installing sebastian/object-enumerator (7.0.0): Extracting archive
+  - Installing sebastian/global-state (8.0.5): Extracting archive
+  - Installing sebastian/exporter (7.0.3): Extracting archive
+  - Installing sebastian/diff (7.0.2): Extracting archive
+  - Installing sebastian/comparator (7.1.9): Extracting archive
+  - Installing sebastian/cli-parser (4.2.1): Extracting archive
+  - Installing phpunit/php-timer (8.0.0): Extracting archive
+  - Installing phpunit/php-text-template (5.0.1): Extracting archive
+  - Installing phpunit/php-invoker (6.0.0): Extracting archive
+  - Installing phpunit/php-file-iterator (6.0.2): Extracting archive
+  - Installing theseer/tokenizer (2.0.1): Extracting archive
+  - Installing nikic/php-parser (v5.10.0): Extracting archive
+  - Installing sebastian/lines-of-code (4.0.1): Extracting archive
+  - Installing sebastian/complexity (5.0.1): Extracting archive
+  - Installing phpunit/php-code-coverage (12.5.12): Extracting archive
+  - Installing phar-io/version (3.2.1): Extracting archive
+  - Installing phar-io/manifest (2.0.4): Extracting archive
+  - Installing myclabs/deep-copy (1.14.0): Extracting archive
+  - Installing phpunit/phpunit (12.5.33): Extracting archive
+  - Installing jean85/pretty-package-versions (2.1.1): Extracting archive
+  - Installing fidry/cpu-core-counter (1.5.0): Extracting archive
+  - Installing brianium/paratest (v7.20.0): Extracting archive
+  - Installing psr/log (3.0.2): Extracting archive
+  - Installing composer/pcre (3.4.0): Extracting archive
+  - Installing composer/xdebug-handler (3.1.1): Extracting archive
+  - Installing doctrine/deprecations (1.2.0): Extracting archive
+  - Installing doctrine/inflector (2.1.1): Extracting archive
+  - Installing doctrine/lexer (3.0.3): Extracting archive
+  - Installing dragonmantank/cron-expression (v3.6.1): Extracting archive
+  - Installing filp/whoops (2.19.5): Extracting archive
+  - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+  - Installing symfony/http-foundation (v8.2.3): Extracting archive
+  - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+  - Installing guzzlehttp/promises (3.3.0): Extracting archive
+  - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+  - Installing guzzlehttp/psr7 (3.8.0): Extracting archive
+  - Installing guzzlehttp/uri-template (v2.0.1): Extracting archive
+  - Installing hamcrest/hamcrest-php (v3.0.0): Extracting archive
+  - Installing voku/portable-ascii (2.1.2): Extracting archive
+  - Installing phpoption/phpoption (1.10.0): Extracting archive
+  - Installing graham-campbell/result-type (v1.2.0): Extracting archive
+  - Installing vlucas/phpdotenv (v5.8.1): Extracting archive
+  - Installing symfony/css-selector (v8.2.3): Extracting archive
+  - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+  - Installing symfony/var-dumper (v8.2.3): Extracting archive
+  - Installing symfony/uid (v8.2.3): Extracting archive
+  - Installing symfony/routing (v8.2.3): Extracting archive
+  - Installing symfony/polyfill-php86 (v1.44.1): Extracting archive
+  - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-idn (v1.43.0): Extracting archive
+  - Installing symfony/mime (v8.2.3): Extracting archive
+  - Installing psr/event-dispatcher (1.0.0): Extracting archive
+  - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+  - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
+  - Installing egulias/email-validator (4.0.7): Extracting archive
+  - Installing symfony/mailer (v8.2.3): Extracting archive
+  - Installing symfony/error-handler (v8.2.3): Extracting archive
+  - Installing symfony/http-kernel (v8.2.3): Extracting archive
+  - Installing symfony/finder (v8.2.3): Extracting archive
+  - Installing ramsey/collection (2.1.1): Extracting archive
+  - Installing brick/math (1.0.0): Extracting archive
+  - Installing ramsey/uuid (4.10.0): Extracting archive
+  - Installing psr/simple-cache (3.0.0): Extracting archive
+  - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+  - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+  - Installing symfony/translation (v8.2.3): Extracting archive
+  - Installing symfony/polyfill-time (v1.42.0): Extracting archive
+  - Installing psr/clock (1.0.0): Extracting archive
+  - Installing symfony/clock (v8.2.3): Extracting archive
+  - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
+  - Installing nesbot/carbon (3.17.0): Extracting archive
+  - Installing monolog/monolog (3.14.0): Extracting archive
+  - Installing league/mime-type-detection (1.17.0): Extracting archive
+  - Installing league/flysystem-local (3.35.3): Extracting archive
+  - Installing league/flysystem (3.36.0): Extracting archive
+  - Installing nette/utils (v4.1.7): Extracting archive
+  - Installing nette/schema (v1.4.0): Extracting archive
+  - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+  - Installing league/config (v1.2.0): Extracting archive
+  - Installing league/commonmark (2.13.0): Extracting archive
+  - Installing laravel/serializable-closure (v2.2.0): Extracting archive
+  - Installing laravel/prompts (v0.3.29): Extracting archive
+  - Installing psr/http-client (1.0.3): Extracting archive
+  - Installing guzzlehttp/guzzle (8.9.1): Extracting archive
+  - Installing laravel/framework (v13.50.0): Extracting archive
+  - Installing inertiajs/inertia-laravel (v3.8.0): Extracting archive
+  - Installing phpstan/phpstan (2.4.1): Extracting archive
+  - Installing iamcal/sql-parser (v0.7): Extracting archive
+  - Installing larastan/larastan (v3.16.0): Extracting archive
+  - Installing symfony/polyfill-php83 (v1.44.1): Extracting archive
+  - Installing composer/semver (3.6.2): Extracting archive
+  - Installing orchestra/sidekick (v1.2.24): Extracting archive
+  - Installing symfony/yaml (v8.2.3): Extracting archive
+  - Installing laravel/roster (v1.1.1): Extracting archive
+  - Installing laravel/mcp (v1.4.0): Extracting archive
+  - Installing laravel/boost (v2.11.2): Extracting archive
+  - Installing laravel/sentinel (v1.1.0): Extracting archive
+  - Installing laravel/horizon (v5.52.0): Extracting archive
+  - Installing laravel/pint (v1.33.0): Extracting archive
+  - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
+  - Installing laravel/wayfinder (v0.1.23): Extracting archive
+  - Installing orchestra/canvas-core (v11.0.0): Extracting archive
+  - Installing orchestra/testbench-core (v11.8.1): Extracting archive
+  - Installing orchestra/canvas (v11.1.0): Extracting archive
+  - Installing nunomaduro/collision (v8.10.0): Extracting archive
+  - Installing psy/psysh (v0.12.24): Extracting archive
+  - Installing laravel/tinker (v3.2.0): Extracting archive
+  - Installing laravel/pail (v1.3.0): Extracting archive
+  - Installing fakerphp/faker (v1.24.1): Extracting archive
+  - Installing orchestra/workbench (v11.3.2): Extracting archive
+  - Installing mockery/mockery (1.6.15): Extracting archive
+  - Installing orchestra/testbench (v11.5.1): Extracting archive
+  - Installing webmozart/assert (2.6.0): Extracting archive
+  - Installing phpdocumentor/reflection-common (2.2.1): Extracting archive
+  - Installing phpdocumentor/type-resolver (2.1.1): Extracting archive
+  - Installing phpdocumentor/reflection-docblock (6.0.3): Extracting archive
+  - Installing ta-tikoma/phpunit-architecture-test (0.8.7): Extracting archive
+  - Installing pestphp/pest-plugin-arch (v4.0.2): Extracting archive
+  - Installing pestphp/pest-plugin-profanity (v4.2.1): Extracting archive
+  - Installing pestphp/pest-plugin-mutate (v4.0.1): Extracting archive
+  - Installing pestphp/pest (v4.7.8): Extracting archive
+  - Installing amphp/websocket-client (v2.0.2): Extracting archive
+  - Installing amphp/http-server (v3.4.10): Extracting archive
+  - Installing pestphp/pest-plugin-browser (v4.3.1): Extracting archive
+  - Installing pestphp/pest-plugin-laravel (v4.1.0): Extracting archive
+  - Installing predis/predis (v3.9.0): Extracting archive
+  - Installing spatie/laravel-package-tools (1.93.3): Extracting archive
+  - Installing spatie/php-structure-discoverer (2.5.0): Extracting archive
+  - Installing spatie/laravel-data (4.24.1): Extracting archive
+Generating autoload files
+116 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+
+exit code: 0

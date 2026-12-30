@@ -1,0 +1,13 @@
+revision: 16f2d8be3631d3d514ed9e653b5e664cab914a0c
+started:  2026-12-30T15:02:45Z
+$ composer analyse
+
+Note: Using configuration file ~/r2/phpstan.neon.dist.
+   0/338 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+ 338/338 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+
+
+ [OK] No errors
+
+
+exit code: 0

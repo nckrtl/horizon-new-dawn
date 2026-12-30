@@ -9,6 +9,7 @@
 /.grok export-ignore
 /.zed export-ignore
 /bootstrap/cache export-ignore
+/docs/verification export-ignore
 /node_modules export-ignore
 /storage export-ignore
 /vendor export-ignore

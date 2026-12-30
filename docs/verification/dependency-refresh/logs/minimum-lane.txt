@@ -1,0 +1,12 @@
+revision 16f2d8b with Laravel 12.38.0, Horizon 5.46.0, Testbench 10.7.0, Pest 4.0.0 on PHP 8.5.13
+
+  Tests:    742 deprecated (5589 assertions)
+  Duration: 14.19s
+
+
+  Tests:    1 deprecated (12 assertions)
+  Duration: 7.65s
+
+  ! queue pause actions → it pauses a queue indefinitely and clears an earlier deadline → Constant PDO::MYSQL_ATTR_SSL_CA is deprecated since 8.5, use Pdo\Mysql::ATTR_SSL_CA instead // vendor/orchestra/testbench-core/laravel/config/database.php:64
+  ! queue pause actions → it sets a timed pause from now and replaces the readable deadline → Constant PDO::MYSQL_ATTR_SSL_CA is deprecated since 8.5, use Pdo\Mysql::ATTR_SSL_CA instead // vendor/orchestra/testbench-core/laravel/config/database.php:64
+  ! queue pause actions → it falls back to an indefinite pause when a duration is supplied without timed support → Constant PDO::MYSQL_ATTR_SSL_CA is deprecated since 8.5, use Pdo\Mysql::ATTR_SSL_CA instead // vendor/orchestra/testbench-core/laravel/config/database.php:64
