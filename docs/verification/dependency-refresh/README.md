@@ -77,7 +77,9 @@ chunks.
 ### Blockers and unverified checks
 
 No known blocker remains. Not run here: PHP 8.3 and 8.4, Redis 6.2 and 7
-servers, Valkey 8, and Predis 2. The hosted CI matrix covers them. The oldest supported pair,
+servers, and Valkey 8. The hosted CI matrix covers them. Predis 2 is not tested:
+its CI lane was retired because Composer blocks every 2.x release over security
+advisories. The oldest supported pair,
 Laravel 12.38.0 with Horizon 5.46.0, ran on PHP 8.5 with no failures; its tests
 are reported as deprecated because that Testbench release uses a PDO constant
 that PHP 8.5 deprecates ([log](logs/minimum-lane.txt)).

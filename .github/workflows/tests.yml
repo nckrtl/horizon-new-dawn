@@ -175,10 +175,6 @@ jobs:
         client:
           - Predis
           - PhpRedis
-        include:
-          - server: redis:7-alpine
-            client: Predis 2
-            predis: '^2.3'
 
     steps:
       - name: Check out repository
@@ -193,10 +189,6 @@ jobs:
 
       - name: Install Composer dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
-
-      - name: Select Predis version
-        if: matrix.predis
-        run: composer require --dev "predis/predis:${{ matrix.predis }}" --with-all-dependencies --no-interaction --no-progress
 
       - name: Test retained jobs against real Redis
         env:
