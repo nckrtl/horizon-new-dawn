@@ -82,7 +82,7 @@ describe("BatchFailedJobsTable", () => {
 
     const row = screen.getByRole("row", { name: "No failed jobs" });
 
-    expect(row.querySelector('[data-slot="empty-icon"] svg')).toHaveClass("lucide-layers3");
+    expect(row.querySelector('[data-slot="empty-icon"] svg')).toHaveClass("lucide-layers-3");
   });
 
   it("preserves source order and hides sorting when retained history is incomplete", () => {

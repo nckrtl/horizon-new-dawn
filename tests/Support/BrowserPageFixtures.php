@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace NckRtl\HorizonNewDawn\Tests\Support;
 
+use Closure;
 use Illuminate\Bus\BatchRepository;
 use Illuminate\Contracts\Cache\Factory as CacheFactory;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
@@ -731,7 +732,7 @@ final class BrowserPendingJobRedisQueue extends RedisQueue
 final class BrowserPendingJobRedisConnection extends Connection
 {
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /** @param array<int, mixed> $parameters */
     public function command($method, array $parameters = []): int

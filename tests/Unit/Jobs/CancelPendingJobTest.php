@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Closure;
 use Illuminate\Bus\UniqueLock;
 use Illuminate\Contracts\Cache\Factory as CacheFactory;
 use Illuminate\Contracts\Encryption\Encrypter;
@@ -450,7 +451,7 @@ final class CancelPendingJobRedisConnectionStub extends Connection
     }
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /** @param array<int, mixed> $parameters */
     public function command($method, array $parameters = []): int

@@ -298,8 +298,8 @@ on refresh, not preserved.
 convention. That instance uses a package-only hot-file path so a consuming
 application's `public/hot` never hijacks package assets, and it never mutates
 the host Vite singleton. It still reuses the host CSP nonce from
-`Vite::useCspNonce()` for generated tags. Inertia asset versions come from
-`manifestHash()`. A consuming application does not need Node.js or changes to
+`Vite::useCspNonce()` for generated tags. Inertia asset versions hash the published
+manifest on every request, so a long-lived process notices republished assets. A consuming application does not need Node.js or changes to
 its own Vite configuration. Deployments that disable Composer scripts or ship
 an immutable `public/vendor/horizon-new-dawn/build` artifact can skip the
 Artisan publish step and call `horizon-new-dawn:assets` only when needed.

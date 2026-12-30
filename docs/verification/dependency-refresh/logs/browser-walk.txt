@@ -1,0 +1,90 @@
+revision: 16f2d8be3631d3d514ed9e653b5e664cab914a0c
+started:  2026-12-30T15:05:11Z
+$ node ~/rec/record.mjs
+
+Chromium 159.0.8154.6
+completed job b5e298df-3a4a-44bd-a934-552242a7df5c, failed job 5cadbee1-52f2-4319-aff3-f6eb7b2f42eb
+
+## updated build, desktop 1440x900
+dashboard: /horizon status=200 horizontal-overflow=0px assets-loaded=20 console-errors=0 failed-requests=0
+jobs-completed: /horizon/jobs/completed status=200 horizontal-overflow=0px assets-loaded=21 console-errors=0 failed-requests=0
+jobs-pending: /horizon/jobs/pending status=200 horizontal-overflow=0px assets-loaded=21 console-errors=0 failed-requests=0
+jobs-failed: /horizon/failed status=200 horizontal-overflow=0px assets-loaded=18 console-errors=0 failed-requests=0
+queues: /horizon/queues status=200 horizontal-overflow=0px assets-loaded=16 console-errors=0 failed-requests=0
+metrics: /horizon/metrics/jobs status=200 horizontal-overflow=0px assets-loaded=11 console-errors=0 failed-requests=0
+batches: /horizon/batches status=200 horizontal-overflow=0px assets-loaded=18 console-errors=0 failed-requests=0
+instances: /horizon/instances status=200 horizontal-overflow=0px assets-loaded=13 console-errors=0 failed-requests=0
+monitoring: /horizon/monitoring status=200 horizontal-overflow=0px assets-loaded=11 console-errors=0 failed-requests=0
+completed-job-detail (clicked row): /horizon/jobs/completed/b5e298df-3a4a-44bd-a934-552242a7df5c status=in-app horizontal-overflow=0px assets-loaded=29 console-errors=0 failed-requests=0
+   shows job b5e298df-3a4a-44bd-a934-552242a7df5c and class SucceedingJob: true
+failed-job-detail (clicked row): /horizon/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb status=in-app horizontal-overflow=0px assets-loaded=27 console-errors=0 failed-requests=0
+   shows job 5cadbee1-52f2-4319-aff3-f6eb7b2f42eb and class FailingJob: true
+click Jobs in sidebar: /horizon/jobs/pending status=in-app horizontal-overflow=0px assets-loaded=31 console-errors=0 failed-requests=0
+
+## updated build, mobile 390x844
+dashboard: /horizon status=200 horizontal-overflow=0px assets-loaded=20 console-errors=0 failed-requests=0
+jobs-completed: /horizon/jobs/completed status=200 horizontal-overflow=0px assets-loaded=21 console-errors=0 failed-requests=0
+jobs-pending: /horizon/jobs/pending status=200 horizontal-overflow=0px assets-loaded=21 console-errors=0 failed-requests=0
+jobs-failed: /horizon/failed status=200 horizontal-overflow=0px assets-loaded=18 console-errors=0 failed-requests=0
+queues: /horizon/queues status=200 horizontal-overflow=0px assets-loaded=16 console-errors=0 failed-requests=0
+metrics: /horizon/metrics/jobs status=200 horizontal-overflow=0px assets-loaded=11 console-errors=0 failed-requests=0
+batches: /horizon/batches status=200 horizontal-overflow=0px assets-loaded=18 console-errors=0 failed-requests=0
+instances: /horizon/instances status=200 horizontal-overflow=0px assets-loaded=13 console-errors=0 failed-requests=0
+monitoring: /horizon/monitoring status=200 horizontal-overflow=0px assets-loaded=11 console-errors=0 failed-requests=0
+completed-job-detail (clicked row): /horizon/jobs/completed/b5e298df-3a4a-44bd-a934-552242a7df5c status=in-app horizontal-overflow=0px assets-loaded=29 console-errors=0 failed-requests=0
+   shows job b5e298df-3a4a-44bd-a934-552242a7df5c and class SucceedingJob: true
+failed-job-detail (clicked row): /horizon/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb status=in-app horizontal-overflow=0px assets-loaded=27 console-errors=0 failed-requests=0
+   shows job 5cadbee1-52f2-4319-aff3-f6eb7b2f42eb and class FailingJob: true
+open menu, tap Jobs: /horizon/jobs/pending status=in-app horizontal-overflow=0px assets-loaded=31 console-errors=0 failed-requests=0
+
+## main build, desktop 1440x900
+dashboard: /horizon status=200 horizontal-overflow=0px assets-loaded=36 console-errors=0 failed-requests=0
+jobs-completed: /horizon/jobs/completed status=200 horizontal-overflow=0px assets-loaded=37 console-errors=0 failed-requests=0
+jobs-pending: /horizon/jobs/pending status=200 horizontal-overflow=0px assets-loaded=37 console-errors=0 failed-requests=0
+jobs-failed: /horizon/failed status=200 horizontal-overflow=0px assets-loaded=34 console-errors=0 failed-requests=0
+queues: /horizon/queues status=200 horizontal-overflow=0px assets-loaded=32 console-errors=0 failed-requests=0
+metrics: /horizon/metrics/jobs status=200 horizontal-overflow=0px assets-loaded=27 console-errors=0 failed-requests=0
+batches: /horizon/batches status=200 horizontal-overflow=0px assets-loaded=34 console-errors=0 failed-requests=0
+instances: /horizon/instances status=200 horizontal-overflow=0px assets-loaded=29 console-errors=0 failed-requests=0
+monitoring: /horizon/monitoring status=200 horizontal-overflow=0px assets-loaded=27 console-errors=0 failed-requests=0
+completed-job-detail (clicked row): /horizon/jobs/completed/b5e298df-3a4a-44bd-a934-552242a7df5c status=in-app horizontal-overflow=0px assets-loaded=45 console-errors=0 failed-requests=0
+   shows job b5e298df-3a4a-44bd-a934-552242a7df5c and class SucceedingJob: true
+failed-job-detail (clicked row): /horizon/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb status=in-app horizontal-overflow=0px assets-loaded=43 console-errors=0 failed-requests=0
+   shows job 5cadbee1-52f2-4319-aff3-f6eb7b2f42eb and class FailingJob: true
+click Jobs in sidebar: /horizon/jobs/pending status=in-app horizontal-overflow=0px assets-loaded=47 console-errors=0 failed-requests=0
+
+## main build, mobile 390x844
+dashboard: /horizon status=200 horizontal-overflow=0px assets-loaded=36 console-errors=0 failed-requests=0
+jobs-completed: /horizon/jobs/completed status=200 horizontal-overflow=0px assets-loaded=37 console-errors=0 failed-requests=0
+jobs-pending: /horizon/jobs/pending status=200 horizontal-overflow=0px assets-loaded=37 console-errors=0 failed-requests=0
+jobs-failed: /horizon/failed status=200 horizontal-overflow=0px assets-loaded=34 console-errors=0 failed-requests=0
+queues: /horizon/queues status=200 horizontal-overflow=0px assets-loaded=32 console-errors=0 failed-requests=0
+metrics: /horizon/metrics/jobs status=200 horizontal-overflow=0px assets-loaded=27 console-errors=0 failed-requests=0
+batches: /horizon/batches status=200 horizontal-overflow=0px assets-loaded=34 console-errors=0 failed-requests=0
+instances: /horizon/instances status=200 horizontal-overflow=0px assets-loaded=29 console-errors=0 failed-requests=0
+monitoring: /horizon/monitoring status=200 horizontal-overflow=0px assets-loaded=27 console-errors=0 failed-requests=0
+completed-job-detail (clicked row): /horizon/jobs/completed/b5e298df-3a4a-44bd-a934-552242a7df5c status=in-app horizontal-overflow=0px assets-loaded=45 console-errors=0 failed-requests=0
+   shows job b5e298df-3a4a-44bd-a934-552242a7df5c and class SucceedingJob: true
+failed-job-detail (clicked row): /horizon/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb status=in-app horizontal-overflow=0px assets-loaded=43 console-errors=0 failed-requests=0
+   shows job 5cadbee1-52f2-4319-aff3-f6eb7b2f42eb and class FailingJob: true
+open menu, tap Jobs: /horizon/jobs/pending status=in-app horizontal-overflow=0px assets-loaded=47 console-errors=0 failed-requests=0
+
+## denied build, desktop 1440x900
+dashboard: /horizon denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=false
+job-list: /horizon/jobs/completed denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+job-read: /horizon/jobs/completed/b5e298df-3a4a-44bd-a934-552242a7df5c denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+failed-job-read: /horizon/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+api-list: /horizon/api/jobs/completed denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+api-job-read: /horizon/api/jobs/b5e298df-3a4a-44bd-a934-552242a7df5c denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+api-failed-job-read: /horizon/api/jobs/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+
+## denied build, mobile 390x844
+dashboard: /horizon denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=false
+job-list: /horizon/jobs/completed denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+job-read: /horizon/jobs/completed/b5e298df-3a4a-44bd-a934-552242a7df5c denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+failed-job-read: /horizon/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+api-list: /horizon/api/jobs/completed denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+api-job-read: /horizon/api/jobs/b5e298df-3a4a-44bd-a934-552242a7df5c denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+api-failed-job-read: /horizon/api/jobs/failed/5cadbee1-52f2-4319-aff3-f6eb7b2f42eb denied-status=403 job-data-in-denied-response=false | same request when authorized: status=200 job-data=true
+
+exit code: 0

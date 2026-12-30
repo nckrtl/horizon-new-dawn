@@ -29,9 +29,17 @@ function mockDashboardContract(string $class): object
     return $mock;
 }
 
+/**
+ * Mockery documents an Expectation here but returns a CompositeExpectation at runtime.
+ */
+function dashboardExpectation(MockInterface $mock, string $method): object
+{
+    return $mock->shouldReceive($method);
+}
+
 function dashboardReturns(MockInterface $mock, string $method, mixed $value): void
 {
-    $expectation = $mock->shouldReceive($method);
+    $expectation = dashboardExpectation($mock, $method);
 
     if ($expectation instanceof Expectation) {
         $expectation->andReturn($value);
@@ -50,7 +58,7 @@ function dashboardReturns(MockInterface $mock, string $method, mixed $value): vo
 
 function dashboardReturnsUsing(MockInterface $mock, string $method, Closure $return): void
 {
-    $expectation = $mock->shouldReceive($method);
+    $expectation = dashboardExpectation($mock, $method);
 
     if ($expectation instanceof Expectation) {
         $expectation->andReturnUsing($return);
@@ -81,7 +89,7 @@ function dashboardExpects(
     ?Throwable $exception = null,
     bool $ordered = false,
 ): void {
-    $expectation = $mock->shouldReceive($method);
+    $expectation = dashboardExpectation($mock, $method);
 
     if ($expectation instanceof Expectation) {
         if ($arguments !== []) {
@@ -150,7 +158,7 @@ function dashboardReturnsFor(
     mixed $value,
     ?int $atMost = null,
 ): void {
-    $expectation = $mock->shouldReceive($method);
+    $expectation = dashboardExpectation($mock, $method);
 
     if ($expectation instanceof Expectation) {
         $configured = $expectation->with(...$arguments);
@@ -175,7 +183,7 @@ function dashboardReturnsFor(
 
 function dashboardThrows(MockInterface $mock, string $method, Throwable $exception): void
 {
-    $expectation = $mock->shouldReceive($method);
+    $expectation = dashboardExpectation($mock, $method);
 
     if ($expectation instanceof Expectation) {
         $expectation->andThrow($exception);
@@ -194,7 +202,7 @@ function dashboardThrows(MockInterface $mock, string $method, Throwable $excepti
 
 function dashboardNeverReceives(MockInterface $mock, string $method): void
 {
-    $expectation = $mock->shouldReceive($method);
+    $expectation = dashboardExpectation($mock, $method);
 
     if ($expectation instanceof Expectation) {
         $expectation->never();
@@ -218,7 +226,7 @@ function dashboardThrowsFor(
     array $arguments,
     Throwable $exception,
 ): void {
-    $expectation = $mock->shouldReceive($method);
+    $expectation = dashboardExpectation($mock, $method);
 
     if ($expectation instanceof Expectation) {
         $expectation->with(...$arguments)->once()->andThrow($exception);

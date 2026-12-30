@@ -80,7 +80,7 @@ final readonly class DatabaseBatchMetadata
 
         try {
             $options = unserialize($value, ['allowed_classes' => false]);
-        } catch (Throwable) {
+        } catch (Throwable) { // @phpstan-ignore catch.neverThrown (unserialize warnings become exceptions at runtime)
             return [];
         }
 

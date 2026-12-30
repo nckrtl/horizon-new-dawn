@@ -1,0 +1,939 @@
+revision: 16f2d8be3631d3d514ed9e653b5e664cab914a0c
+started:  2026-12-30T15:02:45Z
+$ composer test
+
+
+   INFO  Warning: The use statement with non-compound name 'Closure' has no effect in ~/r2/tests/Feature/DelayedJobReleaseTest.php on line 5
+
+
+Warning: The use statement with non-compound name 'Closure' has no effect in ~/r2/tests/Unit/FailedJobs/RetryFailedJobsTest.php on line 5
+
+Warning: The use statement with non-compound name 'Closure' has no effect in ~/r2/tests/Unit/Jobs/CancelPendingJobTest.php on line 5
+
+Warning: The use statement with non-compound name 'Closure' has no effect in ~/r2/tests/Unit/Jobs/ReleaseDelayedJobNowTest.php on line 5
+
+Warning: The use statement with non-compound name 'Closure' has no effect in ~/r2/tests/Unit/Queues/ClearQueueMetadataTest.php on line 5
+
+Warning: The use statement with non-compound name 'Closure' has no effect in ~/r2/tests/Unit/Support/RedisQueueNameTest.php on line 5
+
+Warning: The use statement with non-compound name 'Closure' has no effect in ~/r2/tests/Unit/Support/RedisScriptTest.php on line 5.
+
+   PASS  Tests\Feature\AssetManifestTest
+  ✓ it resolves hashed entry assets from the published Vite manifest     0.15s
+  ✓ it resolves the hashed favicon URL from the package-scoped Vite man… 0.01s
+  ✓ it explains how to repair a missing published favicon manifest entr… 0.01s
+  ✓ it uses the package asset path when cached configuration has no pac… 0.01s
+  ✓ it ignores a stale assets_path configuration value                   0.01s
+  ✓ it explains how to repair a missing published manifest               0.01s
+  ✓ it rejects an asset path whose existing symlink escapes public       0.01s
+  ✓ it ships every file referenced by the production Vite manifest       0.01s
+  ✓ it ignores a consumer public/hot file and never mutates the global…  0.04s
+  ✓ it propagates the host Vite CSP nonce onto package Vite tags         0.01s
+  ✓ it versions requests with Laravel Vite manifestHash                  0.01s
+
+   PASS  Tests\Feature\AssetsCommandTest
+  ✓ it publishes compiled assets without publishing configuration        0.04s
+  ✓ it is a no-op when the published directory exactly matches the pack… 0.02s
+  ✓ it refreshes when the published directory contains files absent fro… 0.02s
+  ✓ it replaces the whole published directory when refreshing a stale p… 0.02s
+  ✓ it restores the previous publication when replacing an existing des… 0.01s
+  ✓ it does not run production prerequisite warnings                     0.02s
+
+   PASS  Tests\Feature\BatchCancelTest
+  ✓ it cancels an active batch through the Laravel batch contract        0.03s
+  ✓ it rejects a batch without cancellable pending jobs                  0.01s
+  ✓ it rejects an already cancelled batch                                0.01s
+  ✓ it honors Horizon authorization when cancelling a batch              0.01s
+
+   PASS  Tests\Feature\BatchClearTest
+  ✓ it counts safely clearable database batches without the attribution… 0.02s
+  ✓ it excludes database batches with active or unverifiable Horizon re… 0.01s
+  ✓ it clears the requested batch scope without deleting in-progress ba… 0.01s
+  ✓ it clears the requested batch scope without deleting in-progress ba… 0.01s
+  ✓ it clears the requested batch scope without deleting in-progress ba… 0.01s
+  ✓ it clears the requested batch scope without deleting in-progress ba… 0.01s
+  ✓ it rejects unsupported batch clearing scopes                         0.01s
+  ✓ it classifies more than one thousand database batches without a sca… 0.02s
+  ✓ it queues an oversized batch clear as background work                0.01s
+  ✓ it fails closed when batch clear availability cannot be verified     0.01s
+  ✓ it deletes clearable batches in bounded transactions                 0.01s
+  ✓ it queues clearing the requested batch scope and honors Horizon aut… 0.02s
+  ✓ it reports when clearing batches cannot use an asynchronous bulk qu… 0.02s
+
+   PASS  Tests\Feature\BatchFailedJobClearTest
+  ✓ it queues clearing the failed jobs belonging to the selected batch   0.02s
+  ✓ it reports when clearing batch failures cannot use an asynchronous…  0.04s
+  ✓ it queues clearing a batch when its failed jobs exceed the former c… 0.02s
+  ✓ it honors Horizon authorization when clearing batch failures         0.02s
+
+   PASS  Tests\Feature\BatchesPageTest
+  ✓ batch pages → it renders the batch index and detail through dedicat… 0.08s
+  ✓ batch pages → it returns 404 when a batch no longer exists           0.02s
+  ✓ batch pages → it ignores exact query options when the batch reposit… 0.03s
+  ✓ batch pages → it defaults database batch queries to pending progres… 0.05s
+  ✓ batch pages → it queries matching database batches beyond the first… 0.03s
+  ✓ batch pages → it renders a deterministic storage empty state when t… 0.02s
+  ✓ batch pages → it keeps generic repository batch listing available w… 0.02s
+  ✓ batch pages → it rejects unsupported batch created ranges            0.02s
+  ✓ batch pages → it rejects unsupported batch statuses and sort option… 0.02s
+  ✓ batch pages → it skips unrequested batch pages and resolves shared…  0.03s
+  ✓ batch pages → it does not resolve the batch page while loading its…  0.02s
+  ✓ batch pages → it does not evaluate retained-history summaries durin… 0.03s
+  ✓ batch pages → it returns the batch list revision without returning…  0.02s
+  ✓ batch pages → it queues retrying failed batch jobs and honors Horiz… 0.02s
+  ✓ batch pages → it reports when a batch retry cannot use an asynchron… 0.02s
+  ✓ batch pages → it queues retrying a batch when its failed jobs excee… 0.02s
+
+   PASS  Tests\Feature\BrowserPageFixturesIsolationTest
+  ✓ it binds horizon repositories so dashboard data does not require Re… 0.06s
+  ✓ it queues bulk cancellations through a deterministic non-Redis bulk… 0.03s
+
+   PASS  Tests\Feature\DashboardBatchStorageTest
+  ✓ it keeps the dashboard available while omitting batch summary when…  0.10s
+
+   PASS  Tests\Feature\DelayedJobReleaseTest
+  ✓ it makes a delayed job available to workers immediately              0.01s
+  ✓ it reports when the job is no longer delayed                         0.02s
+  ✓ it honors Horizon authorization when releasing a delayed job         0.01s
+
+   PASS  Tests\Feature\FailedJobsPageTest
+  ✓ failed job pages → it renders a safe failed list and detail          0.02s
+  ✓ failed job pages → it does not pass browser row sorting into the fa… 0.01s
+  ✓ failed job pages → it returns not found when a non-failed job id is… 0.01s
+  ✓ failed job pages → it keeps the failed-job filter catalog out of th… 0.03s
+  ✓ failed job pages → it loads the optional failed-job filter catalog…  0.02s
+  ✓ failed job pages → it does not recompute bulk actions for an infini… 0.02s
+  ✓ failed job pages → it returns the failed list revision without retu… 0.02s
+  ✓ failed job pages → it offers individual retry but not retry all aft… 0.02s
+  ✓ failed job pages → it makes a failed retry independently retryable…  0.02s
+  ✓ failed job pages → it keeps global bulk actions available when the…  0.02s
+  ✓ failed job pages → it retries one failed job and redirects with fee… 0.02s
+  ✓ failed job pages → it reports when one failed job is no longer elig… 0.01s
+  ✓ failed job pages → it queues retrying every eligible failed job      0.02s
+  ✓ failed job pages → it queues retry all immediately when the retaine… 0.02s
+  ✓ failed job pages → it removes a failed job from Horizon and Laravel… 0.03s
+  ✓ failed job pages → it queues clearing every failed job               0.02s
+  ✓ failed job pages → it queues clear all immediately when the retaine… 0.02s
+  ✓ failed job pages → it reports bulk queue configuration failures wit… 0.02s
+  ✓ failed job pages → it honors Horizon authorization for failed-job m… 0.01s
+
+   PASS  Tests\Feature\HorizonAuthorizationTest
+  ✓ Horizon authorization → it uses Horizon authentication for every mu… 0.01s
+  ✓ Horizon authorization → it denies package and preserved Horizon API… 0.01s
+
+   PASS  Tests\Feature\HorizonControllerReplacementTest
+  ✓ Horizon controller replacement → it keeps the Horizon catch-all as…  0.03s
+  ✓ Horizon controller replacement → it preserves monitoring input safe… 0.03s
+  ✓ Horizon controller replacement → it safely queues the preserved Hor… 0.03s
+  ✓ Horizon controller replacement → it returns the New Dawn dashboard…  0.03s
+  ✓ Horizon controller replacement → it does not claim unsupported Hori… 0.02s
+  ✓ Horizon controller replacement → it shares unavailable framework ca… 0.03s
+  ✓ Horizon controller replacement → it shares timed queue pausing sepa… 0.05s
+  ✓ Horizon controller replacement → it shares the enabled job navigati… 0.17s
+  ✓ Horizon controller replacement → it shares the configured custom Ho… 0.13s
+
+   PASS  Tests\Feature\HorizonRoutesTest
+  ✓ New Dawn routes → it registers concrete interface routes under the…  0.55s
+  ✓ New Dawn routes → it matches concrete routes before the Horizon cat… 0.01s
+  ✓ New Dawn routes → it exposes queue-wide clearing and individual pen… 0.01s
+  ✓ New Dawn routes → it matches encoded slash-bearing monitored tags w… 0.01s
+  ✓ New Dawn routes → it matches encoded slash-bearing queue names with… 0.01s
+  ✓ New Dawn routes → it matches encoded slash-bearing metric and super… 0.01s
+  ✓ New Dawn routes → it constrains route-backed interface states        0.01s
+
+   PASS  Tests\Feature\HorizonTerminateTest
+  ✓ it queues terminate for every local Horizon instance and preserves…  0.01s
+  ✓ it reports a failed Horizon terminate command queue write            0.01s
+  ✓ it honors Horizon authorization when terminating Horizon             0.02s
+  ✓ it queues pause for the exact local Horizon instance                 0.05s
+  ✓ it queues continue for the exact local Horizon instance              0.03s
+  ✓ it rejects a missing Horizon instance                                0.03s
+  ✓ it rejects an instance from a similarly named host sharing Redis     0.02s
+  ✓ it rejects a stale Horizon instance record                           0.02s
+  ✓ it reports a failed Horizon instance command queue write             0.01s
+  ✓ it queues pause for the exact active supervisor                      0.02s
+  ✓ it queues continue for the exact active supervisor                   0.01s
+  ✓ it queues pause for a slash-bearing supervisor name without consumi… 0.01s
+  ✓ it queues continue for a slash-bearing supervisor name without cons… 0.02s
+  ✓ it rejects a missing supervisor                                      0.01s
+  ✓ it rejects a supervisor from a similarly named host sharing Redis    0.01s
+  ✓ it reports a failed supervisor command queue write                   0.01s
+
+   PASS  Tests\Feature\InertiaIsolationTest
+  ✓ Inertia isolation → it applies package Inertia middleware only to N… 0.06s
+  ✓ Inertia isolation → it does not share New Dawn runtime data with ho… 0.02s
+  ✓ Inertia isolation → it excludes the configured Horizon path from ho… 0.03s
+  ✓ Inertia isolation → it keeps unrelated host routes eligible for SSR… 0.02s
+  ✓ Inertia isolation → it boots with a host SSR gateway that cannot ex… 0.01s
+  ✓ Inertia isolation → it adds the host Vite CSP nonce to both package… 0.02s
+  ✓ Inertia isolation → it versions New Dawn requests from the publishe… 0.02s
+  ✓ Inertia isolation → it shares empty flash props for requests withou… 0.02s
+  ✓ Inertia isolation → it shares string flash props for requests with…  0.02s
+
+   PASS  Tests\Feature\InstallCommandTest
+  ✓ it publishes the package configuration and compiled assets           0.05s
+  ✓ it installs when cached configuration predates the package           0.06s
+  ✓ it ignores a stale assets_path configuration when publishing assets  0.06s
+  ✓ it preserves published consumer configuration when force refreshing… 0.08s
+  ✓ it replaces the whole published directory and removes prior package… 0.07s
+  ✓ it removes untracked package-directory files when force refreshing…  0.05s
+  ✓ it restores the previous publication when replacing an existing des… 0.04s
+  ✓ it repairs an empty published assets directory without force         0.05s
+  ✓ it repairs a top-level list manifest without force                   0.04s
+  ✓ it repairs a publication with a missing referenced chunk without fo… 0.04s
+  ✓ it repairs a malformed published manifest without force              0.04s
+  ✓ it repairs a published manifest that is missing the entrypoint with… 0.06s
+  ✓ it treats a complete publication without a favicon as current        0.06s
+  ✓ it repairs a publication with an invalid file path without force wi… 0.06s
+  ✓ it repairs a publication with an invalid file path without force wi… 0.06s
+  ✓ it repairs a publication with an invalid file path without force wi… 0.06s
+  ✓ it repairs a publication with an invalid asset collection path with… 0.05s
+  ✓ it repairs a publication with an invalid asset collection path with… 0.05s
+  ✓ it repairs a publication with an invalid asset collection path with… 0.05s
+  ✓ it repairs a publication with an invalid asset collection path with… 0.04s
+  ✓ it repairs a publication with a dangling import without force        0.04s
+  ✓ it repairs a publication with a dangling dynamic import without for… 0.04s
+  ✓ it refreshes a complete stale publication without force              0.06s
+  ✓ it refreshes when only the published manifest differs from the pack… 0.03s
+  ✓ it refreshes when the published directory contains files absent fro… 0.04s
+  ✓ it is a no-op when the published directory exactly matches the pack… 0.02s
+  ✓ it removes abandoned staging directories while preserving fresh sib… 0.02s
+  ✓ it warns when production queue and metrics prerequisites are missin… 0.03s
+  ✓ it appends the Composer asset refresh hook during a normal install   0.02s
+  ✓ it does not rewrite composer.json when the asset hook already exist… 0.02s
+  ✓ it skips composer.json mutation when --no-composer-hook is provided  0.02s
+  ✓ it warns and continues when composer.json cannot be updated          0.02s
+
+   PASS  Tests\Feature\JobsPageTest
+  ✓ job pages → it resolves the scoped production query graph from the…  0.03s
+  ✓ job pages → it provides live pending counts from every relevant que… 0.02s
+  ✓ job pages → it renders the completed job list with scroll-safe rows  0.01s
+  ✓ job pages → it keeps the filter catalog out of the navigation defer… 0.01s
+  ✓ job pages → it loads the optional filter catalog without resolving…  0.01s
+  ✓ job pages → it does not resolve pending queue counts during a jobs-… 0.01s
+  ✓ job pages → it returns the list revision without returning the infi… 0.01s
+  ✓ job pages → it rejects an invalid pending state query                0.01s
+  ✓ job pages → it normalizes the retained-source search query           0.01s
+  ✓ job pages → it rejects a search query longer than the request-line…  0.01s
+  ✓ job pages → it does not pass browser row sorting into the retained…  0.02s
+  ✓ job pages → it accepts a short signed retained-source cursor on pag… 0.02s
+  ✓ job pages → it rejects a retained cursor longer than the request-li… 0.02s
+  ✓ job pages → it renders a recent job detail and 404s a missing job    0.03s
+
+   PASS  Tests\Feature\MetricsPageTest
+  ✓ metrics pages → it routes the metrics entry point to job metrics     0.03s
+  ✓ metrics pages → it renders the sortable job metrics index through i… 0.02s
+  ✓ metrics pages → it renders a queue metric preview with normalized s… 0.02s
+  ✓ metrics pages → it decodes slash-bearing metric slugs before readin… 0.02s
+  ✓ metrics pages → it rejects metric types outside the route constrain… 0.02s
+
+   PASS  Tests\Feature\MonitoringPageTest
+  ✓ monitoring pages → it renders monitored tags and route-backed recen… 0.05s
+  ✓ monitoring pages → it renders a monitored tag containing an encoded… 0.05s
+  ✓ monitoring pages → it only resolves jobs once and preserves their s… 0.03s
+  ✓ monitoring pages → it returns the monitored list revision without r… 0.03s
+  ✓ monitoring pages → it validates and trims a new monitored tag        0.03s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.03s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.03s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.02s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.03s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.02s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.02s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.02s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.03s
+  ✓ monitoring pages → it rejects tags that collide with Horizon storag… 0.02s
+  ✓ monitoring pages → it allows ordinary application tag formats with…  0.02s
+  ✓ monitoring pages → it allows ordinary application tag formats with…  0.02s
+  ✓ monitoring pages → it allows ordinary application tag formats with…  0.02s
+  ✓ monitoring pages → it allows ordinary application tag formats with…  0.02s
+  ✓ monitoring pages → it stops monitoring a tag and honors Horizon aut… 0.02s
+  ✓ monitoring pages → it stops monitoring a slash-bearing tag beginnin… 0.02s
+  ✓ monitoring pages → it queues clearing recent jobs for a monitored t… 0.02s
+  ✓ monitoring pages → it queues retrying failed jobs for a monitored t… 0.02s
+  ✓ monitoring pages → it reports bulk queue configuration failures wit… 0.02s
+  ✓ monitoring pages → it queues clearing a monitored tag when its reta… 0.02s
+  ✓ monitoring pages → it queues retrying a monitored tag when its fail… 0.02s
+
+   PASS  Tests\Feature\NavigationCountsInertiaTest
+  ✓ it delivers navigation counts in their own deferred group            0.04s
+
+   PASS  Tests\Feature\PackageBootTest
+  ✓ package boot → it boots the package configuration                    0.04s
+  ✓ package boot → it boots when cached configuration predates the pack… 0.01s
+  ✓ package boot → it registers the package database migrations          0.02s
+
+   PASS  Tests\Feature\PendingJobCancelTest
+  ✓ it cancels an individual pending job                                 0.04s
+  ✓ it queues cancelling pending jobs in the requested state and queue   0.02s
+  ✓ it reports bulk queue configuration failures without cancelling pen… 0.02s
+  ✓ it queues cancellation when the requested queue scope exceeds the f… 0.02s
+  ✓ it rejects unsupported pending cancellation scopes                   0.02s
+
+   PASS  Tests\Feature\PendingJobsClearTest
+  ✓ it queues clearing all pending jobs                                  0.03s
+  ✓ it reports bulk queue driver failures without clearing pending jobs  0.03s
+  ✓ it reports invalid bulk queue configuration without clearing pendin… 0.02s
+  ✓ it queues clearing pending jobs when the retained scope exceeds the… 0.02s
+  ✓ it honors Horizon authorization for clearing all pending jobs        0.03s
+
+   PASS  Tests\Feature\QueueBatchRetryTest
+  ✓ it queues retrying failed jobs from retained batches for the select… 0.03s
+  ✓ it reports when a queue batch retry cannot use an asynchronous bulk… 0.03s
+  ✓ it queues a queue batch retry when the scoped failures exceed the f… 0.03s
+  ✓ it hides direct queue batch retries until attribution storage is mi… 0.03s
+
+   PASS  Tests\Feature\QueueClearAllTest
+  ✓ it queues clearing every queue                                       0.03s
+  ✓ it reports bulk queue configuration failures without clearing queue… 0.03s
+  ✓ it queues clearing every queue when the retained scope exceeds the…  0.03s
+  ✓ it honors Horizon authorization when clearing all queues             0.04s
+
+   PASS  Tests\Feature\QueueClearTest
+  ✓ it clears a queue through the framework then purges connection-scop… 0.04s
+  ✓ it does not call queue-name-only Horizon purge after clearing a con… 0.03s
+  ✓ it does not remove Horizon metadata when the driver clear fails      0.02s
+  ✓ it honors Horizon authorization                                      0.02s
+
+   PASS  Tests\Feature\QueuePauseTest
+  ✓ queue pause mutations → it returns not found when the installed fra… 0.03s
+  ✓ queue pause mutations → it pauses a queue indefinitely               0.02s
+  ✓ queue pause mutations → it pauses a queue for a custom duration      0.04s
+  ✓ queue pause mutations → it pauses indefinitely when timed pausing i… 0.02s
+  ✓ queue pause mutations → it passes an encoded slash-bearing queue na… 0.02s
+  ✓ queue pause mutations → it resumes a paused queue                    0.01s
+  ✓ queue pause mutations → it rejects unsupported connections and inva… 0.01s
+  ✓ queue pause mutations → it honors Horizon authorization              0.01s
+
+   PASS  Tests\Feature\QueueRetryFailedJobsTest
+  ✓ it queues retrying failed jobs from one queue                        0.01s
+  ✓ it reports bulk queue configuration failures without retrying faile… 0.01s
+  ✓ it queues queue-scoped retry all when failed jobs exceed the former… 0.01s
+
+   PASS  Tests\Feature\QueuesPageTest
+  ✓ it renders the supervised queue inventory and honors Horizon author… 0.01s
+  ✓ it renders an encoded queue detail with the pending activity collec… 0.01s
+  ✓ it prefetches only the active queue rows and their revision          0.03s
+  ✓ it returns queue activity freshness without the scroll collection    0.02s
+  ✓ it ignores malformed queue activity cursors                          0.04s
+  ✓ it does not pass browser row sorting into the queue activity backen… 0.03s
+  ✓ it loads queue metric snapshots in the initial metrics response      0.03s
+  ✓ it loads only the metrics view props during a partial tab visit      0.03s
+  ✓ it renders queue-filtered silenced activity                          0.04s
+  ✓ it returns 404 for an unknown queue on an initial request            0.03s
+  ✓ it returns unavailable partial props when an open queue is no longe… 0.02s
+  ✓ it evaluates only queue activity during an infinite scroll partial…  0.02s
+
+   PASS  Tests\Feature\SupervisorPageTest
+  ✓ supervisor detail page → it renders an active supervisor through it… 0.04s
+  ✓ supervisor detail page → it decodes slash-bearing supervisor names…  0.02s
+  ✓ supervisor detail page → it returns 404 when the active supervisor…  0.02s
+  ✓ supervisor detail page → it renders a safe unavailable state when H… 0.03s
+  ✓ supervisor detail page → it honors Horizon authorization             0.02s
+
+   PASS  Tests\Feature\WarmBatchMetadataCommandTest
+  ✓ it warms first-observed destination metadata before operator reques… 0.11s
+  ✓ it fails clearly until the destination metadata migration has run    0.07s
+  ✓ it registers the warm batch metadata command with Artisan            0.05s
+
+   PASS  Tests\Feature\WarmRetainedJobsCommandTest
+  ✓ it warms every retained job type explicitly                          0.04s
+  ✓ it registers the warm retained jobs command with Artisan             0.03s
+  ✓ it fails when the retained job index namespace is already claimed    0.02s
+
+   PASS  Tests\Unit\Batches\BatchFilterCatalogTest
+  ✓ it scans retained batch pages into distinct sorted queue and connec… 0.02s
+  ✓ it excludes null connections while keeping the default queue fallba… 0.01s
+  ✓ it returns an unavailable catalog when the repository repeats its f… 0.02s
+  ✓ it returns an unavailable catalog when the repository ends a page w… 0.02s
+  ✓ it returns an unavailable catalog when the repository cursor increa… 0.02s
+  ✓ it uses the configured or default poll interval for its cache ttl w… 0.02s
+  ✓ it uses the configured or default poll interval for its cache ttl w… 0.02s
+  ✓ it shares a normalized cached catalog for one poll interval and reb… 0.02s
+  ✓ it falls back to a repository-built catalog when the cache store fa… 0.03s
+  ✓ it returns every queue and connection from a multipage retained sca… 0.06s
+
+   PASS  Tests\Unit\Batches\BatchJobsDataTest
+  ✓ BatchJobsData → it returns authoritative retained pending completed… 0.01s
+  ✓ BatchJobsData → it does not count failed batch jobs as pending jobs  0.03s
+  ✓ BatchJobsData → it does not query Horizon for zero-count job lists   0.02s
+  ✓ BatchJobsData → it marks a short retained page with missing matches… 0.01s
+  ✓ BatchJobsData → it advances a full retained page using its final Ho… 0.02s
+  ✓ BatchJobsData → it continues scanning retained jobs past the former… 0.02s
+  ✓ BatchJobsData → it lists live queue-backed pending jobs without sca… 0.02s
+  ✓ BatchJobsData → it hydrates still-retained pending IDs via getJobs…  0.01s
+  ✓ BatchJobsData → it keeps the queue-snapshot row when a hydrated has… 0.03s
+  ✓ BatchJobsData → it uses stored sidecar attribution for the live pen… 0.03s
+  ✓ BatchJobsData → it prefers the delayed snapshot score as scheduledA… 0.02s
+  ✓ BatchJobsData → it falls back to the retained pending scan when the… 0.03s
+  ✓ BatchJobsData → it reports unavailable pending jobs when both the l… 0.02s
+  ✓ BatchJobsData → it stops safely when Horizon returns a non-advancin… 0.02s
+  ✓ BatchJobsData → it isolates a completed repository failure from the… 0.03s
+  ✓ BatchJobsData → it marks missing failed hashes as incomplete instea… 0.02s
+  ✓ BatchJobsData → it collapses retained retry chains into logical fai… 0.02s
+  ✓ BatchJobsData → it reports a lower-bound attempt total when the sta… 0.01s
+  ✓ BatchJobsData → it does not count a queued retry as an unknown exec… 0.02s
+
+   PASS  Tests\Unit\Batches\BatchRepositoryOverviewTest
+  ✓ it shares one repository scan for batch counts and previews during…  0.02s
+  ✓ it uses the configured or default poll interval for its cache ttl w… 0.02s
+  ✓ it uses the configured or default poll interval for its cache ttl w… 0.01s
+  ✓ it bypasses batch repository overview caching for subsecond poll in… 0.01s
+  ✓ it counts every retained batch across repository pages               0.06s
+  ✓ it fails closed when the batch repository does not advance its curs… 0.02s
+  ✓ it previews only the best three active batches by progress descendi… 0.02s
+
+   PASS  Tests\Unit\Batches\BatchesDataTest
+  ✓ BatchesData → it exposes normalized batch rows and explicit queue a… 0.02s
+  ✓ BatchesData → it separates unresolved failed jobs from recorded fai… 0.02s
+  ✓ BatchesData → it resolves effective batch attribution from explicit… 0.02s
+  ✓ BatchesData → it normalizes pending failure finished cancelled and…  0.02s
+  ✓ BatchesData → it exposes the last descending id as its next scroll…  0.02s
+  ✓ BatchesData → it returns all 54 Dynamo-style batches across a full…  0.02s
+  ✓ BatchesData → it returns an explicit unavailable page when the batc… 0.02s
+  ✓ BatchesData → it returns a safe batch detail with retained jobs for… 0.01s
+  ✓ BatchesData → it returns null for a missing batch                    0.01s
+  ✓ BatchesData → it does not approximate exact filters for a non-datab… 0.02s
+  ✓ BatchesData → it returns an unavailable page when the repository cu… 0.02s
+  ✓ BatchesData → it maps every supported created range to the requeste… 0.01s
+
+   PASS  Tests\Unit\Batches\ClearBatchFailedJobsTest
+  ✓ it clears each valid failed job belonging to the selected batch onc… 0.03s
+  ✓ it does nothing when the batch no longer exists                      0.02s
+
+   PASS  Tests\Unit\Batches\ClearableBatchesTest
+  ✓ it keeps later active retry batches out of clearable ids despite st… 0.03s
+  ✓ it classifies every retained batch across repository pages           0.20s
+  ✓ it fails closed when the batch repository does not advance its curs… 0.04s
+  ✓ it verifies clearable candidates against every pending job page      0.02s
+
+   PASS  Tests\Unit\Batches\DatabaseBatchCapabilityAvailabilityTest
+  ✓ it marks a database repository unavailable when the configured batc… 0.02s
+  ✓ it marks a database repository available when the configured batch…  0.01s
+  ✓ it keeps non-database repositories available without a relational b… 0.02s
+  ✓ it marks an unsupported SQL driver unavailable when the configured…  0.02s
+  ✓ it keeps an unsupported SQL driver available when the configured ba… 0.02s
+
+   PASS  Tests\Unit\Batches\DatabaseBatchMetadataSynchronizerTest
+  ✓ it captures immutable explicit and inferred attribution once and re… 0.04s
+  ✓ it reconciles at most once for one request-scoped synchronizer       0.02s
+  ✓ it rejects custom repositories without resolving a database connect… 0.02s
+  ✓ it supports database batch repository subclasses                     0.01s
+  ✓ it rejects database drivers without verified exact query support af… 0.02s
+  ✓ it inspects supported database schema capability once per scoped in… 0.03s
+  ✓ it reports the exact missing database capability                     0.03s
+
+   PASS  Tests\Unit\Batches\DatabaseBatchQueryTest
+  ✓ it filters all retained rows before pagination and includes first-o… 0.04s
+  ✓ it keeps source-column queries exact while destination filters wait… 0.03s
+  ✓ it streams database clear candidates in bounded chunks without the…  0.13s
+  ✓ it returns exact status counts and applies each status to the full…  0.04s
+  ✓ it does not aggregate status counts while fetching a row page        0.03s
+  ✓ it sorts all six columns before stable 50-row keyset pagination      0.08s
+  ✓ it uses the batch id as a stable tie-break across a duplicate sort…  0.05s
+  ✓ it invalidates a cursor when any active filter changes               0.03s
+  ✓ it reconciles new rows and source-rooted queries immediately hide d… 0.02s
+  ✓ it provides exact catalogs overviews and queue activity from the sa… 0.04s
+  ✓ it previews dashboard active batches by progress descending with id… 0.03s
+  ✓ it previews queue summary active batches by progress descending rat… 0.05s
+  ✓ it puts actively processing queue batches ahead of waiting and term… 0.03s
+  ✓ it selects queue retry jobs from the immutable first-observed attri… 0.03s
+
+   PASS  Tests\Unit\Batches\RetryBatchTest
+  ✓ RetryBatch → it retries eligible failed leaves once                  0.02s
+  ✓ RetryBatch → it does nothing when the batch no longer exists         0.01s
+
+   PASS  Tests\Unit\Batches\RetryQueueBatchesTest
+  ✓ it continues through short non-empty repository pages until the bat… 0.01s
+  ✓ it fails safely before retry side effects when the batch cursor doe… 0.01s
+  ✓ it retries failed jobs from every retained batch page                0.01s
+  ✓ it counts and retries duplicate failed job ids across batches only…  0.01s
+  ✓ it uses stored first-observed attribution instead of rescanning liv… 0.01s
+
+   PASS  Tests\Unit\BulkOperations\BulkActionsTest
+  ✓ it resolves bulk actions with their production snapshot dependencie… 0.01s
+  ✓ it never clears the queue running bulk operations with dataset "exp… 0.01s
+  ✓ it never clears the queue running bulk operations with dataset "con… 0.01s
+  ✓ it fails closed when retained pending target discovery cannot compl… 0.01s
+
+   PASS  Tests\Unit\BulkOperations\BulkOperationDispatcherTest
+  ✓ it dispatches bulk operations onto the configured asynchronous queu… 0.01s
+  ✓ it refuses to execute a bulk operation on the synchronous queue dri… 0.01s
+  ✓ it refuses to execute a bulk operation on the null queue driver      0.01s
+
+   PASS  Tests\Unit\BulkOperations\BulkOperationJobTest
+  ✓ it inherits the Horizon worker timeout                               0.01s
+  ✓ it logs structured feedback when a bulk operation fails after dispa… 0.01s
+
+   PASS  Tests\Unit\BulkOperations\BulkOperationSnapshotTest
+  ✓ it copies a point-in-time sorted set without serializing members in… 0.01s
+  ✓ it never returns more than the package chunk size and peels remaini… 0.01s
+  ✓ it does not shift or skip remaining snapshot members when earlier l… 0.01s
+  ✓ it keeps unacknowledged members when a chunk is interrupted before…  0.01s
+  ✓ it renews temporary keys while active and removes them at completio… 0.01s
+  ✓ it fails closed when snapshot state is missing or expired            0.01s
+  ✓ it does not impose a one-hour idle ceiling constant                  0.01s
+
+   PASS  Tests\Unit\BulkOperations\RetryAllFailedJobsChunkTest
+  ✓ it processes at most the package chunk size and continues when targ… 0.02s
+  ✓ it excludes failures retained after the operation boundary snapshot  0.02s
+  ✓ it does not skip later snapshot members when earlier live failures…  0.04s
+  ✓ it retries unacknowledged targets after a mutation throws mid-chunk  0.01s
+  ✓ it does not reschedule after a crash between successful dispatch an… 0.01s
+  ✓ it retries only failures from the requested connection and queue wh… 0.01s
+  ✓ it dispatches a continuation job with only bounded scalar state on…  0.02s
+  ✓ it bulk retries the failed leaf instead of branching again from its… 0.02s
+
+   PASS  Tests\Unit\Dashboard\DashboardBatchSummaryTest
+  ✓ it counts and previews active batches from repository pages          0.02s
+  ✓ it counts every active batch across repository pages                 0.01s
+  ✓ it reports batches unavailable without scanning when the database b… 0.02s
+
+   PASS  Tests\Unit\Dashboard\DashboardDataTest
+  ✓ DashboardData → it builds the running dashboard summary from Horizo… 0.02s
+  ✓ DashboardData → it exposes completed retention minutes from horizon… 0.02s
+  ✓ DashboardData → it clamps negative completed retention minutes to z… 0.01s
+  ✓ DashboardData → it defaults completed retention minutes to 60 when…  0.02s
+  ✓ DashboardData → it falls back recent-failed retention period to the… 0.01s
+  ✓ DashboardData → it projects jobs per minute from fractional elapsed… 0.02s
+  ✓ DashboardData → it falls back to zero jobs per minute when the snap… 0.02s
+  ✓ DashboardData → it falls back to zero jobs per minute when the snap… 0.01s
+  ✓ DashboardData → it falls back to zero jobs per minute when the snap… 0.01s
+  ✓ DashboardData → it reports paused when every Horizon master is paus… 0.02s
+  ✓ DashboardData → it reports inactive when Horizon has no masters      0.02s
+  ✓ DashboardData → it returns a safe unavailable summary when Horizon…  0.02s
+  ✓ DashboardData → it sorts and normalizes Horizon workload entries     0.02s
+  ✓ DashboardData → it leaves parent shared-pool throughput null when a… 0.02s
+  ✓ DashboardData → it keeps workload available when one queue throughp… 0.02s
+  ✓ DashboardData → it exposes the wait threshold state for each worklo… 0.01s
+  ✓ DashboardData → it does not mark a workload threshold exceeded befo… 0.02s
+  ✓ DashboardData → it binds each workload row to its own connection wh… 0.02s
+  ✓ DashboardData → it predicts the next auto-scaling process change wi… 0.04s
+  ✓ DashboardData → it groups and normalizes Horizon supervisors         0.03s
+
+   PASS  Tests\Unit\Dashboard\DashboardPendingStateTest
+  ✓ it deduplicates supervised queues and totals their redis states      0.03s
+  ✓ it isolates queue transport failures                                 0.02s
+
+   PASS  Tests\Unit\FailedJobs\ClearFailedJobsTest
+  ✓ it clears claimed snapshot members without scanning live failed-job… 0.02s
+
+   PASS  Tests\Unit\FailedJobs\FailedJobsDataTest
+  ✓ FailedJobsData → it finds retryable jobs beyond the first failed-jo… 0.02s
+  ✓ FailedJobsData → it reports no retryable jobs when every retained f… 0.02s
+  ✓ FailedJobsData → it pipelines only retry eligibility fields while s… 0.02s
+  ✓ FailedJobsData → it pipelines only retry eligibility fields while s… 0.02s
+  ✓ FailedJobsData → it normalizes a failed row with its retry metadata  0.02s
+  ✓ FailedJobsData → it uses the shared retry policy for failed list ro… 0.03s
+  ✓ FailedJobsData → it returns safe failed rows with their retry state  0.02s
+  ✓ FailedJobsData → it paginates failed jobs through the full Horizon…  0.02s
+  ✓ FailedJobsData → it uses the retained query when an exact metadata…  0.02s
+  ✓ FailedJobsData → it reads failed jobs from oldest to newest          0.02s
+  ✓ FailedJobsData → it continues from the raw Redis boundary when a fa… 0.01s
+  ✓ FailedJobsData → it reads tag-filtered failed jobs from oldest to n… 0.01s
+  ✓ FailedJobsData → it returns a failed detail with safe payload conte… 0.02s
+  ✓ FailedJobsData → it returns null when a failed job no longer exists  0.03s
+
+   PASS  Tests\Unit\FailedJobs\RetryFailedJobsTest
+  ✓ it serializes overlapping retries for the same retained failed job   0.02s
+  ✓ it rechecks retry eligibility inside the distributed lock            0.01s
+  ✓ it fails closed when the retry lock cannot be acquired               0.01s
+  ✓ it does not report a completed retry as failed when lock cleanup fa… 0.01s
+  ✓ it dispatches one supported Horizon retry job                        0.01s
+  ✓ it allows jobs that Horizon reports without retry metadata           0.02s
+  ✓ it allows individual retries after prior retries failed and blocks…  0.02s
+
+   PASS  Tests\Unit\HorizonSyncScriptTest
+  ✓ it fails clearly before reading Horizon when the baseline manifest…  0.18s
+  ✓ it records covered Horizon features with readable names              0.02s
+  ✓ it rejects the old surface list before reading Horizon               0.10s
+  ✓ it rejects a non-detect invocation without creating a manifest       0.10s
+  ✓ it stops when the synced tag is not a Horizon tag                    0.12s
+  ✓ it reports no candidate when the synced tag is already the newest s… 0.11s
+  ✓ it emits one release candidate for the real v5.50.1 tag when its da… 0.20s
+  ✓ it detects only the next tag and the real watch config key added in… 0.13s
+  ✓ it keeps an unchanged earlier tag ahead of the real v5.50.0 screen…  0.26s
+  ✓ it splits the real v5.12.0 surface diff into one candidate per chan… 0.14s
+
+   PASS  Tests\Unit\Jobs\CancelPendingJobTest
+  ✓ CancelPendingJob → it atomically removes a normal pending job from…  0.01s
+  ✓ CancelPendingJob → it uses a shared Redis Cluster hash tag for ever… 0.01s
+  ✓ CancelPendingJob → it uses a shared Redis Cluster hash tag for ever… 0.03s
+  ✓ CancelPendingJob → it limits queue removal to the requested pending… 0.01s
+  ✓ CancelPendingJob → it limits queue removal to the requested pending… 0.01s
+  ✓ CancelPendingJob → it limits queue removal to the requested pending… 0.01s
+  ✓ CancelPendingJob → it cancels all eligible retained jobs without tr… 0.01s
+  ✓ CancelPendingJob → it limits bulk cancellation to the requested que… 0.01s
+  ✓ CancelPendingJob → it does not clean up Horizon metadata when a wor… 0.01s
+  ✓ CancelPendingJob → it refuses to cancel reserved jobs                0.01s
+  ✓ CancelPendingJob → it requires batched jobs to use whole-batch canc… 0.01s
+  ✓ ReleaseCancelledJobLocks → it releases a unique job lock from Larav… 0.01s
+  ✓ ReleaseCancelledJobLocks → it does not instantiate job payload clas… 0.01s
+  ✓ ReleaseCancelledJobLocks → it releases legacy unique locks only for… 0.01s
+  ✓ ReleaseCancelledJobLocks → it decrypts and unwraps an encrypted com… 0.01s
+
+   PASS  Tests\Unit\Jobs\JobsDataTest
+  ✓ JobsData → it normalizes a full first page and exposes its next Hor… 0.01s
+  ✓ JobsData → it uses the failure timestamp for failed job timing       0.01s
+  ✓ JobsData → it measures reserved job runtime through the current obs… 0.01s
+  ✓ JobsData → it stops scrolling when Horizon returns a short page      0.01s
+  ✓ JobsData → it uses the silenced repository boundary                  0.01s
+  ✓ JobsData → it reads completed and silenced jobs from newest to olde… 0.01s
+  ✓ JobsData → it reads completed and silenced jobs from newest to olde… 0.01s
+  ✓ JobsData → it continues from the raw Redis boundary when a retained… 0.01s
+  ✓ JobsData → it does not expose a redundant next page at the raw Redi… 0.01s
+  ✓ JobsData → it returns a safe detail payload without raw serialized…  0.01s
+  ✓ JobsData → it normalizes batch delayed-until and decoded command di… 0.01s
+  ✓ JobsData → it bases released job availability on the current Horizo… 0.01s
+  ✓ JobsData → it separates the original schedule after a job leaves th… 0.01s
+  ✓ JobsData → it separates the original schedule after a job leaves th… 0.01s
+  ✓ JobsData → it keeps the active schedule after Horizon naturally mig… 0.01s
+  ✓ JobsData → it clears only the active schedule when the job was expl… 0.01s
+  ✓ JobsData → it reads the release timestamp from Horizon when its job… 0.01s
+  ✓ JobsData → it does not reuse the original command delay when a rele… 0.01s
+  ✓ JobsData → it keeps an initial numeric command delay relative to it… 0.01s
+  ✓ JobsData → it keeps the original scheduled timestamp after the job…  0.01s
+  ✓ JobsData → it keeps the original scheduled timestamp after the job…  0.01s
+  ✓ JobsData → it keeps the original scheduled timestamp after the job…  0.01s
+  ✓ JobsData → it keeps the original scheduled timestamp after the job…  0.01s
+  ✓ JobsData → it does not treat inherited scheduling metadata on a ret… 0.01s
+  ✓ JobsData → it extracts a safe batch id from retained Horizon payloa… 0.01s
+  ✓ JobsData → it returns null for a missing job                         0.01s
+
+   PASS  Tests\Unit\Jobs\ReleaseDelayedJobNowTest
+  ✓ ReleaseDelayedJobNow → it makes the exact delayed payload immediate… 0.01s
+  ✓ ReleaseDelayedJobNow → it does not migrate a job that left the dela… 0.01s
+  ✓ ReleaseDelayedJobNow → it restores the exact delayed payload when H… 0.01s
+  ✓ ReleaseDelayedJobNow → it keeps the released queue payload aligned…  0.02s
+
+   PASS  Tests\Unit\Jobs\RetainedJobCursorTest
+  ✓ RetainedJobCursor → it round trips an opaque score and id position   0.02s
+  ✓ RetainedJobCursor → it rejects tampering and cross-query reuse       0.01s
+  ✓ RetainedJobCursor → it rejects structurally malformed signed cursor… 0.01s
+  ✓ RetainedJobCursor → it rejects structurally malformed signed cursor… 0.01s
+  ✓ RetainedJobCursor → it rejects structurally malformed signed cursor… 0.01s
+  ✓ RetainedJobCursor → it rejects structurally malformed signed cursor… 0.01s
+  ✓ RetainedJobCursor → it rejects structurally malformed signed cursor… 0.01s
+  ✓ RetainedJobCursor → it rejects structurally malformed signed cursor… 0.01s
+  ✓ RetainedJobCursor → it treats empty and legacy first-page sentinels… 0.01s
+  ✓ RetainedJobCursor → it treats empty and legacy first-page sentinels… 0.01s
+  ✓ RetainedJobCursor → it treats empty and legacy first-page sentinels… 0.01s
+  ✓ RetainedJobCursor → it treats empty and legacy first-page sentinels… 0.01s
+
+   PASS  Tests\Unit\Jobs\RetainedJobFilterCatalogTest
+  ✓ it shares each retained job filter catalog for one configured poll…  0.01s
+  ✓ it shares each retained job filter catalog for one configured poll…  0.01s
+  ✓ it shares each retained job filter catalog for one configured poll…  0.01s
+  ✓ it shares each retained job filter catalog for one configured poll…  0.01s
+
+   PASS  Tests\Unit\Jobs\RetainedJobIndexTest
+  ✓ RetainedJobIndex → it keeps its namespace stable across application… 0.01s
+  ✓ RetainedJobIndex → it hydrates missing IDs in chunks and never rehy… 0.01s
+  ✓ RetainedJobIndex → it indexes queue targets only for pending jobs    0.01s
+  ✓ RetainedJobIndex → it rebuilds a missing projection from the retain… 0.01s
+  ✓ RetainedJobIndex → it does not rotate the synchronization revision…  0.01s
+  ✓ RetainedJobIndex → it keeps the previous generation readable while…  0.01s
+  ✓ RetainedJobIndex → it does not publish an incomplete replacement ge… 0.01s
+  ✓ RetainedJobIndex → it rejects a published read whose generation cha… 0.01s
+  ✓ RetainedJobIndex → it reconciles same-cardinality replacements with… 0.01s
+  ✓ RetainedJobIndex → it detects and reconciles removal-only source ch… 0.01s
+  ✓ RetainedJobIndex → it reuses the inactive generation and hydrates o… 0.01s
+  ✓ RetainedJobIndex → it fails forced cleanup when another synchroniza… 0.01s
+  ✓ RetainedJobIndex → it scans facet catalogs in bounded rebuild chunk… 0.01s
+  ✓ RetainedJobIndex → it rebuilds a requested facet whose catalog memb… 0.01s
+  ✓ RetainedJobIndex → it rebuilds a requested facet whose catalog memb… 0.01s
+  ✓ RetainedJobIndex → it rebuilds an empty exact-one catalog for a non… 0.01s
+  ✓ RetainedJobIndex → it returns exact zero for an unknown facet absen… 0.01s
+  ✓ RetainedJobIndex → it excludes facet membership outside the retaine… 0.01s
+  ✓ RetainedJobIndex → it allows an empty failed tag catalog for a none… 0.01s
+  ✓ RetainedJobIndex → it still reconciles a same-cardinality source re… 0.02s
+  ✓ RetainedJobIndex → it cleans stale projection rows when the frozen…  0.02s
+  ✓ RetainedJobIndex → it proves a pure source append cannot require a…  0.02s
+  ✓ RetainedJobIndex → it fails closed when the synchronization lease e… 0.02s
+  ✓ RetainedJobIndex → it reuses immutable metadata across a source tra… 0.02s
+  ✓ RetainedJobIndex → it falls back to repository hydration when cache… 0.02s
+  ✓ RetainedJobIndex → it reuses cached tags when a retained job moves…  0.02s
+  ✓ RetainedJobIndex → it removes stale source IDs and their unreferenc… 0.02s
+  ✓ RetainedJobIndex → it converges when Horizon expires retained metad… 0.01s
+  ✓ RetainedJobIndex → it tracks uninspectable retained references with… 0.03s
+
+   PASS  Tests\Unit\Jobs\RetainedJobQueryTest
+  ✓ RetainedJobQuery → it applies class, queue, and connection filters…  0.03s
+  ✓ RetainedJobQuery → it applies class, queue, and connection filters…  0.02s
+  ✓ RetainedJobQuery → it applies class, queue, and connection filters…  0.02s
+  ✓ RetainedJobQuery → it searches the complete retained source by part… 0.02s
+  ✓ RetainedJobQuery → it searches the complete retained source by part… 0.01s
+  ✓ RetainedJobQuery → it unions every matching job class before select… 0.01s
+  ✓ RetainedJobQuery → it queries high-cardinality filter catalogs in b… 0.02s
+  ✓ RetainedJobQuery → it returns every distinct filter option without…  0.03s
+  ✓ RetainedJobQuery → it keeps exact queries available while stale pro… 0.01s
+  ✓ RetainedJobQuery → it incrementally closes a finite source growth g… 0.01s
+  ✓ RetainedJobQuery → it processes one final bounded growth slice with… 0.02s
+  ✓ RetainedJobQuery → it serves a queue facet from the last synchroniz… 0.01s
+  ✓ RetainedJobQuery → it reports a cold published index without mutati… 0.01s
+  ✓ RetainedJobQuery → it serves the last published generation while a…  0.01s
+  ✓ RetainedJobQuery → it publishes an empty synchronized index for ser… 0.01s
+  ✓ RetainedJobQuery → it reads published queue metadata and revision w… 0.01s
+  ✓ RetainedJobQuery → it unions every matching job class without a sea… 0.04s
+  ✓ RetainedJobQuery → it does not materialize a class union when every… 0.01s
+  ✓ RetainedJobQuery → it repairs a missing matching class facet before… 0.01s
+  ✓ RetainedJobQuery → it repairs a missing class catalog membership be… 0.01s
+  ✓ RetainedJobQuery → it repairs missing single-valued catalog members… 0.01s
+  ✓ RetainedJobQuery → it repairs missing single-valued catalog members… 0.01s
+  ✓ RetainedJobQuery → it repairs missing single-valued catalog members… 0.01s
+  ✓ RetainedJobQuery → it repairs balanced single-valued facet corrupti… 0.01s
+  ✓ RetainedJobQuery → it repairs balanced single-valued facet corrupti… 0.01s
+  ✓ RetainedJobQuery → it repairs balanced single-valued facet corrupti… 0.01s
+  ✓ RetainedJobQuery → it repairs missing pending target membership bef… 0.01s
+  ✓ RetainedJobQuery → it intersects an exact failed tag with the compl… 0.01s
+  ✓ RetainedJobQuery → it uses newest-first retained chronology and sta… 0.01s
+  ✓ RetainedJobQuery → it reads an unfiltered pending page from the ret… 0.01s
+  ✓ RetainedJobQuery → it does not skip unseen jobs when earlier source… 0.01s
+  ✓ RetainedJobQuery → it keeps terminal equal-score pagination stable…  0.01s
+  ✓ RetainedJobQuery → it keeps terminal equal-score pagination stable…  0.01s
+  ✓ RetainedJobQuery → it keeps pending equal-score pagination stable w… 0.01s
+  ✓ RetainedJobQuery → it uses native reserved membership for pending s… 0.01s
+  ✓ RetainedJobQuery → it surfaces live reserved jobs at the start of u… 0.01s
+  ✓ RetainedJobQuery → it continues reserved lead pages when more than…  0.01s
+  ✓ RetainedJobQuery → it surfaces reserved-first pending pages from th… 0.01s
+  ✓ RetainedJobQuery → it orders actively delayed pending jobs by delay… 0.01s
+  ✓ RetainedJobQuery → it keeps reserved jobs ahead of delayed availabi… 0.01s
+  ✓ RetainedJobQuery → it orders delayed jobs by availability across fi… 0.01s
+  ✓ RetainedJobQuery → it reverts a released delayed job to enqueue-tim… 0.01s
+  ✓ RetainedJobQuery → it does not materialize a full candidate set whe… 0.45s
+  ✓ RetainedJobQuery → it serves unfiltered reserved-first pending from… 0.03s
+  ✓ RetainedJobQuery → it orders an explicit delayed state page by dela… 0.01s
+  ✓ RetainedJobQuery → it excludes ghost delayed payloads that Horizon…  0.02s
+  ✓ RetainedJobQuery → it bounds delayed retained-presence pipelines to… 0.02s
+  ✓ RetainedJobQuery → it uses Laravel queue hash tags for pending stat… 0.01s
+  ✓ RetainedJobQuery → it does not omit ready jobs when workers shift t… 0.01s
+  ✓ RetainedJobQuery → it fails closed when a pending state snapshot ex… 0.01s
+  ✓ RetainedJobQuery → it cleans partial pending snapshots when creatio… 0.01s
+  ✓ RetainedJobQuery → it does not omit reserved jobs when workers shif… 0.02s
+  ✓ RetainedJobQuery → it snapshots released list and delayed membershi… 0.02s
+  ✓ RetainedJobQuery → it distinguishes every pending state from native… 0.02s
+  ✓ RetainedJobQuery → it builds filter options from every retained job… 0.02s
+  ✓ RetainedJobQuery → it uses an application-specific namespace that c… 0.02s
+  ✓ RetainedJobQuery → it rebuilds facets when stale metadata is alread… 0.02s
+  ✓ RetainedJobQuery → it keeps every filter catalog scoped to its reta… 0.01s
+  ✓ RetainedJobQuery → it normalizes an exact global result through Job… 0.01s
+  ✓ RetainedJobQuery → it uses the same complete queue predicate for qu… 0.01s
+  ✓ RetainedJobQuery → it builds a cheap queue list revision without hy… 0.01s
+  ✓ RetainedJobQuery → it invalidates a queue page cache from the publi… 0.01s
+  ✓ RetainedJobQuery → it serves the last cached queue page while its p… 0.01s
+  ✓ RetainedJobQuery → it deduplicates retained reconciliation globally… 0.01s
+  ✓ RetainedJobQuery → it serves a stale queue page immediately and ref… 0.01s
+  ✓ RetainedJobQuery → it returns neutral warming queue data until a co… 0.01s
+  ✓ RetainedJobQuery → it serves a stale queue summary immediately and…  0.01s
+  ✓ RetainedJobQuery → it serves a prior cached queue summary while a p… 0.01s
+  ✓ RetainedJobQuery → it returns a neutral queue summary while its ret… 0.01s
+
+   PASS  Tests\Unit\Metrics\MetricsDataTest
+  ✓ MetricsData → it sorts job metrics and normalizes throughput and ru… 0.03s
+  ✓ MetricsData → it reads queue metrics through the queue repository b… 0.01s
+  ✓ MetricsData → it preserves valid snapshots and sorts them chronolog… 0.01s
+  ✓ MetricsData → it keeps quiet snapshot timestamps without inventing…  0.01s
+  ✓ MetricsData → it returns an available empty preview when no snapsho… 0.01s
+  ✓ MetricsData → it returns explicit unavailable states without leakin… 0.01s
+
+   PASS  Tests\Unit\Metrics\SnapshotJobsPerMinuteTest
+  ✓ it projects jobs per minute from fractional elapsed minutes since t… 0.01s
+  ✓ it returns zero when the snapshot timestamp is missing invalid or n… 0.01s
+  ✓ it returns zero when the snapshot timestamp is missing invalid or n… 0.01s
+  ✓ it returns zero when the snapshot timestamp is missing invalid or n… 0.01s
+  ✓ it returns zero when the snapshot timestamp is missing invalid or n… 0.01s
+  ✓ it reads last_snapshot_at from the horizon redis connection          0.01s
+  ✓ it returns zero and reports when redis fails                         0.01s
+
+   PASS  Tests\Unit\Monitoring\MonitoringActionsTest
+  ✓ it dispatches supported Horizon monitor-tag jobs                     0.01s
+  ✓ it clears only the captured recent-job memberships without stopping… 0.01s
+  ✓ it rejects internal Horizon keys before clearing monitored jobs wit… 0.01s
+  ✓ it rejects internal Horizon keys before clearing monitored jobs wit… 0.01s
+  ✓ it rejects unmonitored tags before dispatching destructive Horizon…  0.01s
+  ✓ it retries eligible failed jobs for a monitored tag from a point-in… 0.01s
+
+   PASS  Tests\Unit\Monitoring\MonitoringDataTest
+  ✓ MonitoringData → it sorts monitored tags and reports tracked, faile… 0.01s
+  ✓ MonitoringData → it returns an explicit unavailable monitored-tag s… 0.01s
+  ✓ MonitoringData → it finds activity behind full pages of stale tag r… 0.01s
+  ✓ MonitoringData → it finds activity behind full pages of stale tag r… 0.01s
+  ✓ MonitoringData → it builds a tag summary with retention configurati… 0.01s
+  ✓ MonitoringData → it lists currently monitored tags                   0.01s
+  ✓ MonitoringData → it returns an empty shell tag list without reporti… 0.01s
+  ✓ MonitoringData → it does not expose a next page when exactly one fu… 0.01s
+  ✓ MonitoringData → it uses one lookahead reference to expose a next p… 0.01s
+  ✓ MonitoringData → it uses the failed tag boundary and stops on a sho… 0.01s
+
+   WARN  Tests\Unit\Queues\ClearQueueMetadataTest
+  ✓ ClearQueueMetadata → it forgets only metadata for a job that is sti… 0.01s
+  - ClearQueueMetadata → it purges a pending job after its recent job r… 0.01s
+  ✓ ClearQueueMetadata → it purges pending and reserved jobs only for t… 0.01s
+  ✓ ClearQueueMetadata → it continues scanning until the Redis cursor r… 0.01s
+  ✓ ClearQueueMetadata → it packages PhpRedis eval arguments as script,… 0.01s
+
+   PASS  Tests\Unit\Queues\QueueBatchesDataTest
+  ✓ it includes implicitly attributed batches in queue pages and summar… 0.01s
+  ✓ it filters retained batches and counts only genuinely active matchi… 0.01s
+  ✓ it previews the best three active batches by progress descending wi… 0.01s
+  ✓ it replaces unserializable legacy summary objects with scalar cache… 0.01s
+  ✓ it uses the configured or default poll interval for its summary cac… 0.01s
+  ✓ it uses the configured or default poll interval for its summary cac… 0.01s
+  ✓ it continues from the final inspected batch after a bounded nonmatc… 0.01s
+  ✓ it caps queue batch pages at the 50th matching batch and uses that…  0.01s
+  ✓ it marks a capped retained batch summary as incomplete               0.01s
+  ✓ it bypasses retained batch summary caching for subsecond poll inter… 0.01s
+  ✓ it isolates batch repository failures behind safe states             0.01s
+
+   PASS  Tests\Unit\Queues\QueueJobsDataTest
+  ✓ it filters pending completed failed and silenced retained pages by…  0.01s
+  ✓ it continues from the final inspected Horizon index after filling a… 0.01s
+  ✓ it continues from the raw Horizon page boundary when missing hashes… 0.01s
+  ✓ it does not process hydrated jobs beyond the final raw page allowan… 0.01s
+  ✓ it keeps a clean final continuation incomplete when earlier hydrati… 0.01s
+  ✓ it returns a continuation cursor after inspecting 250 nonmatching j… 0.01s
+  ✓ it advances by raw page boundaries when Horizon returns reindexed s… 0.01s
+  ✓ it summarizes retained totals and rolling periods and caches for th… 0.01s
+  ✓ it uses the configured or default poll interval for its summary cac… 0.01s
+  ✓ it uses the configured or default poll interval for its summary cac… 0.01s
+  ✓ it keeps retained index freshness positive when UI polling is disab… 0.01s
+  ✓ it keeps retained index freshness positive when UI polling is disab… 0.01s
+  ✓ it keeps retained index freshness positive when UI polling is disab… 0.01s
+  ✓ it keeps retained index freshness positive when UI polling is disab… 0.01s
+  ✓ it replaces unserializable legacy job summary objects with scalar c… 0.01s
+  ✓ it scans later raw Horizon pages when missing hashes leave a short…  0.01s
+  ✓ it does not summarize hydrated jobs beyond the final raw page allow… 0.01s
+  ✓ it bypasses summary caching when automatic polling is disabled       0.01s
+  ✓ it bypasses retained job summary caching for subsecond poll interva… 0.01s
+  ✓ it marks a capped retained summary as incomplete                     0.01s
+  ✓ it marks every bounded rolling statistic as a lower bound            0.01s
+  ✓ it does not invent a completed lower bound or warning when its summ… 0.01s
+  ✓ it isolates an exception to the requested retained collection        0.01s
+
+   PASS  Tests\Unit\Queues\QueuePauseActionsTest
+  ✓ queue pause actions → it pauses a queue indefinitely and clears an…  0.03s
+  ✓ queue pause actions → it sets a timed pause from now and replaces t… 0.01s
+  ✓ queue pause actions → it falls back to an indefinite pause when a d… 0.01s
+  ✓ queue pause actions → it resumes a queue and removes its readable d… 0.01s
+
+   PASS  Tests\Unit\Queues\QueuePauseStatusTest
+  ✓ QueuePauseStatus → it does not inspect pause state when the framewo… 0.01s
+  ✓ QueuePauseStatus → it reports a running queue and clears stale dead… 0.01s
+  ✓ QueuePauseStatus → it reports a timed pause with its readable deadl… 0.02s
+  ✓ QueuePauseStatus → it reports an externally managed pause without i… 0.01s
+
+   PASS  Tests\Unit\Queues\QueueSummaryTest
+  ✓ it combines live queue retained history batches and snapshot metric… 0.01s
+  ✓ it projects queue jobs per minute from throughputForQueue and the s… 0.01s
+  ✓ it returns zero jobs per minute when the snapshot timestamp is unus… 0.01s
+  ✓ it keeps queue data available when snapshot metrics fail             0.01s
+  ✓ it returns zero jobs per minute when redis snapshot lookup fails wi… 0.01s
+  ✓ it preserves partial retained-data warnings in the composed queue s… 0.01s
+  ✓ it keeps a completed-only calculation failure quiet without inventi… 0.01s
+  ✓ it maps a warming retained summary to unknown counts without making… 0.01s
+  ✓ it distinguishes neutral retained-index warming from true retained-… 0.02s
+  ✓ it creates an explicit unavailable summary without inventing zero v… 0.01s
+
+   PASS  Tests\Unit\Queues\QueueWaitThresholdBehaviorTest
+  ✓ it uses configured, default, and disabled Horizon wait thresholds    0.01s
+  ✓ it keeps oldest ready job age optional and clamps future timestamps  0.01s
+  ✓ it keeps the threshold unclassified until the wait can be calculate… 0.01s
+  ✓ it summarizes the most exceeded target separately from the oldest r… 0.02s
+  ✓ it selects the closest monitored threshold and otherwise the larges… 0.02s
+  ✓ it requires at least one queue target to summarize                   0.01s
+
+   PASS  Tests\Unit\Queues\QueueWaitThresholdTest
+  ✓ it classifies waits against the effective Horizon threshold          0.02s
+
+   PASS  Tests\Unit\Queues\QueuesDataTest
+  ✓ it discovers supervised queues and aggregates duplicate names acros… 0.03s
+  ✓ it returns a safe unavailable queue catalog when Horizon storage fa… 0.03s
+  ✓ it keeps the queue wait threshold available when the oldest pending… 0.02s
+  ✓ it leaves the wait threshold unclassified while a queued job has no… 0.02s
+
+   PASS  Tests\Unit\ReleaseWorkflowTest
+  ✓ it requires an explicit semantic version for a manual release        0.02s
+  ✓ it releases only after both gates pass on an explicit main branch d… 0.02s
+  ✓ it keeps manual releases isolated while allowing push runs to cance… 0.02s
+  ✓ it can resume a release only when the existing tag belongs to the d… 0.03s
+  ✓ it pins every external action to a full commit sha                   0.02s
+
+   PASS  Tests\Unit\Supervisors\SupervisorDetailsTest
+  ✓ SupervisorDetails → it normalizes the effective runtime supervisor…  0.02s
+  ✓ SupervisorDetails → it warns when timeout is not shorter than retry… 0.02s
+  ✓ SupervisorDetails → it warns when timeout is not shorter than retry… 0.02s
+  ✓ SupervisorDetails → it normalizes a worker backoff schedule with da… 0.02s
+  ✓ SupervisorDetails → it normalizes a worker backoff schedule with da… 0.01s
+  ✓ SupervisorDetails → it preserves unavailable options and falls back… 0.01s
+  ✓ SupervisorDetails → it returns an available empty result when the s… 0.01s
+  ✓ SupervisorDetails → it returns a safe unavailable result when Horiz… 0.01s
+
+   PASS  Tests\Unit\Support\ComposerAssetHookTest
+  ✓ it appends the asset refresh hook after existing post-autoload-dump… 0.01s
+  ✓ it creates post-autoload-dump when scripts are missing               0.01s
+  ✓ it creates post-autoload-dump when the scripts map exists without t… 0.01s
+  ✓ it promotes a string post-autoload-dump entry into a list before ap… 0.01s
+  ✓ it is a no-op when the exact asset hook already exists               0.01s
+  ✓ it detects a semantic asset hook without rewriting composer.json     0.01s
+  ✓ it detects a semantic asset hook inside a string post-autoload-dump… 0.01s
+  ✓ it returns missing without creating a file when composer.json is ab… 0.01s
+  ✓ it returns malformed without rewriting invalid composer.json         0.01s
+  ✓ it returns malformed when post-autoload-dump is neither a string no… 0.01s
+  ✓ it returns failed when composer.json cannot be read                  0.01s
+  ✓ it returns failed when composer.json cannot be written and leaves t… 0.02s
+
+   PASS  Tests\Unit\Support\FrameworkCapabilitiesTest
+  ✓ FrameworkCapabilities → it detects basic and timed queue pausing in… 0.01s
+  ✓ FrameworkCapabilities → it disables both pause capabilities when wo… 0.01s
+  ✓ FrameworkCapabilities → it serializes both pause capabilities for t… 0.01s
+
+   PASS  Tests\Unit\Support\HorizonRuntimeTest
+  ✓ HorizonRuntime → it reports inactive when no masters are registered  0.01s
+  ✓ HorizonRuntime → it reports paused when every master is paused       0.01s
+  ✓ HorizonRuntime → it reports running when at least one master is run… 0.01s
+  ✓ HorizonRuntime → it returns unavailable without exposing repository… 0.01s
+  ✓ HorizonRuntime → it reports idle when processes are active without…  0.01s
+  ✓ HorizonRuntime → it reports idle when only delayed jobs are pending  0.01s
+  ✓ HorizonRuntime → it reports processing when pending jobs and active… 0.01s
+  ✓ HorizonRuntime → it reports processing when a job is reserved and t… 0.01s
+  ✓ HorizonRuntime → it resolves the processing dependencies from the a… 0.01s
+  ✓ HorizonRuntime → it does not report processing without an active pr… 0.01s
+  ✓ HorizonRuntime → it does not report processing when Horizon is not…  0.01s
+
+   PASS  Tests\Unit\Support\HorizonScrollMetadataTest
+  ✓ HorizonScrollMetadata → it adapts Horizon indexes to Inertia scroll… 0.01s
+
+   PASS  Tests\Unit\Support\HorizonWorkCommandCompatibilityTest
+  ✓ Horizon work command compatibility → it adds the idle stop option e… 0.01s
+  ✓ Horizon work command compatibility → it preserves an option already… 0.01s
+  ✓ Horizon work command compatibility → it does not add the option whe… 0.01s
+
+   PASS  Tests\Unit\Support\NavigationCountsTest
+  ✓ it collects bounded navigation counts from Horizon storage           0.01s
+  ✓ it isolates a failed monitoring count                                0.01s
+  ✓ it isolates a failed batch count                                     0.02s
+  ✓ it counts batches through the configured repository                  0.01s
+  ✓ it counts every retained batch page for navigation                   0.01s
+  ✓ it returns a null batch navigation count without reporting when the… 0.01s
+
+   PASS  Tests\Unit\Support\RedisQueueNameTest
+  ✓ RedisQueueName → it normalizes queue names for each supported Redis… 0.01s
+  ✓ RedisQueueName → it normalizes queue names for each supported Redis… 0.01s
+  ✓ RedisQueueName → it normalizes queue names for each supported Redis… 0.02s
+  ✓ RedisQueueName → it normalizes queue names for each supported Redis… 0.01s
+  ✓ RedisQueueName → it normalizes queue names for each supported Redis… 0.01s
+  ✓ RedisQueueName → it normalizes queue names for each supported Redis… 0.01s
+
+   PASS  Tests\Unit\Support\RedisScriptTest
+  ✓ RedisScript → it formats Lua arguments for Predis-style connections  0.01s
+  ✓ RedisScript → it formats Lua arguments for PhpRedis connections      0.01s
+  ✓ RedisScript → it supports connection doubles that expose the normal… 0.01s
+
+   PASS  Tests\Unit\WorkbenchJobsTest
+  ✓ it provides deterministic workbench queue jobs                       0.01s
+  ✓ it can dispatch the deterministic workbench jobs in a batch          0.01s
+
+  Tests:    1 skipped, 741 passed (5787 assertions)
+  Duration: 16.48s
+
+
+exit code: 0

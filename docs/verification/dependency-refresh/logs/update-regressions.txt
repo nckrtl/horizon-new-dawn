@@ -1,0 +1,147 @@
+Failures seen while updating, before the fixes in 16f2d8b. All pass in the other logs.
+
+== Package, unmodified source on the new lock
+   FAILED  Tests\Feature\AssetManifestTest > it versions requests with Larav…
+  Failed asserting that two strings are identical.
+  -'5e24c7439077490e4e859283d5fa9b4b'
+  +'f7767bf80ba059d44227dfaf4334c64d'
+
+
+  at tests/Feature/AssetManifestTest.php:324
+    320▕     ], JSON_THROW_ON_ERROR);
+    321▕
+    322▕     $filesystem->put($manifestPath, $firstManifest);
+    323▕
+  ➜ 324▕     expect(app(AssetManifest::class)->version())->toBe(md5($firstManifest));
+    325▕
+    326▕     $filesystem->put($manifestPath, $secondManifest);
+    327▕
+    328▕     expect(app(AssetManifest::class)->version())->toBe(md5($secondManifest));
+
+  1   tests/Feature/AssetManifestTest.php:324
+
+  ────────────────────────────────────────────────────────────────────────────
+   FAILED  Tests\Feature\InertiaIsolationTest > `Inertia isolation` → it ver…
+  Failed asserting that two strings are identical.
+  -'5e24c7439077490e4e859283d5fa9b4b'
+  +'f7767bf80ba059d44227dfaf4334c64d'
+
+
+  at tests/Feature/InertiaIsolationTest.php:196
+    192▕
+    193▕             $middleware = app(HandleInertiaRequests::class);
+    194▕             $request = Request::create('/horizon');
+    195▕
+  ➜ 196▕             expect($middleware->version($request))->toBe(md5($firstManifest));
+    197▕
+    198▕             $filesystem->put($manifestPath, $secondManifest);
+    199▕
+    200▕             expect($middleware->version($request))->toBe(md5($secondManifest));
+
+  1   tests/Feature/InertiaIsolationTest.php:196
+
+
+  Tests:    2 failed, 1 skipped, 739 passed (5987 assertions)
+  Duration: 12.97s
+
+== Vitest, unmodified tests on the new lock
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  resources/js/components/batches/batch-failed-jobs-table.test.tsx > BatchFailedJobsTable > uses the Batches navigation icon for its empty state
+Error: expect(element).toHaveClass("lucide-layers3")
+
+Expected the element to have class:
+  lucide-layers3
+Received:
+  lucide lucide-layers-3
+ ❯ resources/js/components/batches/batch-failed-jobs-table.test.tsx:85:63
+     83|     const row = screen.getByRole("row", { name: "No failed jobs" });
+     84|
+     85|     expect(row.querySelector('[data-slot="empty-icon"] svg')).toHaveCl…
+       |                                                               ^
+     86|   });
+     87|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  resources/js/components/batches/batch-table.test.tsx > BatchTable > renders the shared visible empty state when there are no batches
+Error: expect(element).toHaveClass("lucide-layers3")
+
+Expected the element to have class:
+  lucide-layers3
+Received:
+  lucide lucide-layers-3
+ ❯ resources/js/components/batches/batch-table.test.tsx:143:68
+    141|
+    142|     expect(emptyRow.querySelector('[data-slot="empty"]')).toBeVisible(…
+    143|     expect(emptyRow.querySelector('[data-slot="empty-icon"] svg')).toH…
+       |                                                                    ^
+    144|     expect(screen.getByText("No batches")).toBeVisible();
+    145|     expect(screen.getByText("There aren't any batches.")).toBeVisible(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 63 passed (65)
+      Tests  2 failed | 295 passed (297)
+
+== PHPStan, unmodified source on the new lock
+src/Batches/DatabaseBatchMetadata.php:83:Dead catch - Throwable is never thrown in the try block. [identifier=catch.neverThrown]
+src/Jobs/JobsData.php:584:Dead catch - Throwable is never thrown in the try block. [identifier=catch.neverThrown]
+src/Queues/QueueBatchesData.php:78:Comparison operation "<" between int<0, 249> and 250 is always true. [identifier=smaller.alwaysTrue]
+tests/Feature/DelayedJobReleaseTest.php:117:Method DelayedJobReleaseRedisConnection::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Support/BrowserPageFixtures.php:734:Method NckRtl\HorizonNewDawn\Tests\Support\BrowserPendingJobRedisConnection::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Support/BulkOperationSnapshotRedis.php:46:Method NckRtl\HorizonNewDawn\Tests\Support\BulkOperationSnapshotRedisConnection::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Support/DashboardMocks.php:36:Instanceof between Mockery\Expectation and Mockery\Expectation will always evaluate to true. [identifier=instanceof.alwaysTrue]
+tests/Support/DashboardMocks.php:42:Unreachable statement - code above always terminates. [identifier=deadCode.unreachable]
+tests/Support/DashboardMocks.php:55:Instanceof between Mockery\Expectation and Mockery\Expectation will always evaluate to true. [identifier=instanceof.alwaysTrue]
+tests/Support/DashboardMocks.php:61:Unreachable statement - code above always terminates. [identifier=deadCode.unreachable]
+tests/Support/DashboardMocks.php:86:Instanceof between Mockery\Expectation and Mockery\Expectation will always evaluate to true. [identifier=instanceof.alwaysTrue]
+tests/Support/DashboardMocks.php:114:Unreachable statement - code above always terminates. [identifier=deadCode.unreachable]
+tests/Support/DashboardMocks.php:155:Instanceof between Mockery\Expectation and Mockery\Expectation will always evaluate to true. [identifier=instanceof.alwaysTrue]
+tests/Support/DashboardMocks.php:163:Unreachable statement - code above always terminates. [identifier=deadCode.unreachable]
+tests/Support/DashboardMocks.php:180:Instanceof between Mockery\Expectation and Mockery\Expectation will always evaluate to true. [identifier=instanceof.alwaysTrue]
+tests/Support/DashboardMocks.php:186:Unreachable statement - code above always terminates. [identifier=deadCode.unreachable]
+tests/Support/DashboardMocks.php:199:Instanceof between Mockery\Expectation and Mockery\Expectation will always evaluate to true. [identifier=instanceof.alwaysTrue]
+tests/Support/DashboardMocks.php:205:Unreachable statement - code above always terminates. [identifier=deadCode.unreachable]
+tests/Support/DashboardMocks.php:223:Instanceof between Mockery\Expectation and Mockery\Expectation will always evaluate to true. [identifier=instanceof.alwaysTrue]
+tests/Support/DashboardMocks.php:229:Unreachable statement - code above always terminates. [identifier=deadCode.unreachable]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:108:Call to function assert() with false will always evaluate to false. [identifier=function.impossibleType]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:108:Instanceof between Illuminate\Redis\Connections\PredisConnection and NckRtl\HorizonNewDawn\Tests\Support\BulkOperationSnapshotRedisConnection will always evaluate to false. [identifier=instanceof.alwaysFalse]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:140:Call to function assert() with false will always evaluate to false. [identifier=function.impossibleType]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:140:Instanceof between Illuminate\Redis\Connections\PredisConnection and NckRtl\HorizonNewDawn\Tests\Support\BulkOperationSnapshotRedisConnection will always evaluate to false. [identifier=instanceof.alwaysFalse]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:189:Call to function assert() with false will always evaluate to false. [identifier=function.impossibleType]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:189:Instanceof between Illuminate\Redis\Connections\PredisConnection and NckRtl\HorizonNewDawn\Tests\Support\BulkOperationSnapshotRedisConnection will always evaluate to false. [identifier=instanceof.alwaysFalse]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:193:Parameter #2 $callback of function array_filter expects (callable(int|string): bool)|null, Closure(string): bool given. [identifier=argument.type]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:225:Call to function assert() with false will always evaluate to false. [identifier=function.impossibleType]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:225:Instanceof between Illuminate\Redis\Connections\PredisConnection and NckRtl\HorizonNewDawn\Tests\Support\BulkOperationSnapshotRedisConnection will always evaluate to false. [identifier=instanceof.alwaysFalse]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:244:Parameter #2 $callback of function array_filter expects (callable(int|string): bool)|null, Closure(string): bool given. [identifier=argument.type]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:257:Unable to resolve the template type TAndValue in call to method Pest\Expectation<int<0, max>>::and() [identifier=argument.templateType]
+tests/Unit/BulkOperations/RetryAllFailedJobsChunkTest.php:258:Unable to resolve the template type TAndValue in call to method Pest\Expectation<mixed>::and() [identifier=argument.templateType]
+tests/Unit/FailedJobs/RetryFailedJobsTest.php:236:Method FailedJobRetryLockRedisConnection::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Jobs/CancelPendingJobTest.php:453:Method CancelPendingJobRedisConnectionStub::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Jobs/ReleaseDelayedJobNowTest.php:267:Method ReleaseDelayedJobRedisConnection::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Jobs/ReleaseDelayedJobNowTest.php:284:Method ReleaseThenCancelRedisConnection::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Queues/ClearQueueMetadataTest.php:204:Method ClearQueueMetadataRedisStub::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Queues/ClearQueueMetadataTest.php:254:Method ForgetPendingJobRedisStub::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Support/RedisQueueNameTest.php:63:Method RedisQueueNameConnectionStub::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Support/RedisScriptTest.php:81:Method RedisScriptConnectionStub::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+tests/Unit/Support/RedisScriptTest.php:114:Method RedisScriptDirectEvalConnectionStub::createSubscription() has parameter $callback with no type specified. [identifier=missingType.parameter]
+
+== Browser with Playwright 1.66.1 (one of 54, all with this error)
+
+   FAIL  Tests\Browser\CspTest
+  ⨯ it loads the compiled dashboard under a nonce-only content security… 0.28s
+  ────────────────────────────────────────────────────────────────────────────
+   FAILED  Tests\Browser\CspTest > it loads the compiled d…  RuntimeException
+  The process with arguments [{"baseDirectory":"\/home\/agent\/shards\/final-2","command":".\/node_modules\/.bin\/playwright run-server --host %s --port %d --mode launchServer","host":"127.0.0.1","port":34835,"until":"Listening on"}] is not running or has stopped unexpectedly.
+
+  at tests/Browser/CspTest.php:52
+
+
+  1   tests/Browser/CspTest.php:52
+
+
+  Tests:    1 failed (0 assertions)
+  Duration: 0.66s
+

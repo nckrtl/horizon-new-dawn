@@ -1,0 +1,1 @@
+import{Jn as e,gr as t}from"./app-D74TAsFn.js";import{n}from"./url-query-KLC6i8Xl.js";var r=t(e(),1);function i(e){r.useEffect(()=>{let t=()=>n({tab:e}),r=window.setTimeout(t,0);return document.addEventListener(`inertia:navigate`,t),()=>{window.clearTimeout(r),document.removeEventListener(`inertia:navigate`,t)}},[e])}export{i as t};

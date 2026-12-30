@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Closure;
 use Illuminate\Redis\Connections\Connection;
 use Illuminate\Redis\Connections\PhpRedisConnection;
 use NckRtl\HorizonNewDawn\Support\RedisScript;
@@ -78,7 +79,7 @@ final class RedisScriptConnectionStub extends Connection
     public array $commands = [];
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /** @param array<int, mixed> $parameters */
     public function command($method, array $parameters = []): mixed
@@ -111,7 +112,7 @@ final class RedisScriptDirectEvalConnectionStub extends Connection
     public array $evaluations = [];
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     public function eval(
         string $script,

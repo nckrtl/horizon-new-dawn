@@ -140,7 +140,7 @@ describe("BatchTable", () => {
     const emptyRow = screen.getByRole("row", { name: "No batches" });
 
     expect(emptyRow.querySelector('[data-slot="empty"]')).toBeVisible();
-    expect(emptyRow.querySelector('[data-slot="empty-icon"] svg')).toHaveClass("lucide-layers3");
+    expect(emptyRow.querySelector('[data-slot="empty-icon"] svg')).toHaveClass("lucide-layers-3");
     expect(screen.getByText("No batches")).toBeVisible();
     expect(screen.getByText("There aren't any batches.")).toBeVisible();
   });
