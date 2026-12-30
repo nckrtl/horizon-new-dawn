@@ -75,7 +75,7 @@ final readonly class QueueBatchesData
             $complete = false;
             $message = null;
 
-            while ($inspected < self::SCAN_LIMIT && count($rows) < self::RESULT_PAGE_SIZE) {
+            while (count($rows) < self::RESULT_PAGE_SIZE) {
                 $source = $this->repository->get(self::SOURCE_PAGE_SIZE, $cursor);
 
                 if ($source === []) {

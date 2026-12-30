@@ -581,7 +581,7 @@ final readonly class JobsData
 
         try {
             $command = @unserialize($serialized, ['allowed_classes' => false]);
-        } catch (Throwable) {
+        } catch (Throwable) { // @phpstan-ignore catch.neverThrown (defensive guard for malformed retained payloads)
             return null;
         }
 

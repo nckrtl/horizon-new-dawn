@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Closure;
 use Illuminate\Contracts\Cache\Factory as CacheFactory;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Contracts\Queue\Queue;
@@ -264,7 +265,7 @@ final class ReleaseDelayedJobRedisConnection extends Connection
     }
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /** @param array<int, mixed> $parameters */
     public function command($method, array $parameters = []): mixed
@@ -281,7 +282,7 @@ final class ReleaseThenCancelRedisConnection extends Connection
     public array $commands = [];
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /** @param array<int, mixed> $parameters */
     public function command($method, array $parameters = []): int

@@ -1,0 +1,1 @@
+import{Yn as e}from"./app-D74TAsFn.js";function t(t){e.getCached(t)===null&&e.prefetch(t)}function n(t){e.visit(t)}export{n,t};

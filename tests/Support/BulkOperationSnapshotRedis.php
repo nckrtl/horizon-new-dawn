@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace NckRtl\HorizonNewDawn\Tests\Support;
 
+use Closure;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
 use Illuminate\Redis\Connections\Connection;
 use NckRtl\HorizonNewDawn\BulkOperations\BulkOperationSnapshot;
@@ -43,7 +44,7 @@ final class BulkOperationSnapshotRedisConnection extends Connection
     public int $failZremRemaining = 0;
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /** @param array<string, float|int> $members */
     public function seedSortedSet(string $key, array $members): void

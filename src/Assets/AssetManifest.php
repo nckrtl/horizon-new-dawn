@@ -38,11 +38,22 @@ final readonly class AssetManifest
         }
     }
 
+    /**
+     * Hash the published manifest on every call.
+     *
+     * Vite::manifestHash() caches per process on newer Laravel releases, so a
+     * long-lived worker would keep reporting the version it booted with after
+     * assets are republished.
+     */
     public function version(): string
     {
-        $hash = $this->vite()->manifestHash();
+        $manifestPath = $this->assetPath->manifest();
 
-        if (! is_string($hash) || $hash === '') {
+        $hash = ! $this->vite()->isRunningHot() && is_file($manifestPath)
+            ? hash_file('md5', $manifestPath)
+            : false;
+
+        if ($hash === false) {
             throw new RuntimeException(
                 'Horizon New Dawn assets are not published. Run `php artisan horizon-new-dawn:install`.',
             );

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Closure;
 use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
 use Illuminate\Redis\Connections\Connection;
@@ -233,7 +234,7 @@ final class FailedJobRetryLockRedisConnection extends Connection
     public function __construct() {}
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     public function eval(
         string $script,

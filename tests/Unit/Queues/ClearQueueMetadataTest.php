@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Closure;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
 use Illuminate\Redis\Connections\Connection;
 use Illuminate\Redis\Connections\PhpRedisConnection;
@@ -201,7 +202,7 @@ final class ClearQueueMetadataRedisStub extends Connection
      * @param  callable  $callback
      */
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /**
      * @param  array<int, mixed>  $parameters
@@ -251,7 +252,7 @@ final class ForgetPendingJobRedisStub extends Connection
     public function __construct(private readonly int $result) {}
 
     /** @param array<int, string>|string $channels */
-    public function createSubscription($channels, $callback, $method = 'subscribe'): void {}
+    public function createSubscription($channels, Closure $callback, $method = 'subscribe'): void {}
 
     /** @param array<int, mixed> $parameters */
     public function command($method, array $parameters = []): int

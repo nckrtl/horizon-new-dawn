@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
+use Illuminate\Redis\Connections\Connection;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Log;
@@ -104,6 +105,7 @@ it('excludes failures retained after the operation boundary snapshot', function 
     $repository = bindFailedJobsForChunkRetry($initial);
     $action = chunkedRetryAction($repository);
 
+    /** @var Connection $redis */
     $redis = app(RedisFactory::class)->connection('horizon');
     assert($redis instanceof BulkOperationSnapshotRedisConnection);
 
@@ -136,6 +138,7 @@ it('does not skip later snapshot members when earlier live failures are removed 
     $first = $action->processChunk();
     expect($first->complete)->toBeFalse();
 
+    /** @var Connection $redis */
     $redis = app(RedisFactory::class)->connection('horizon');
     assert($redis instanceof BulkOperationSnapshotRedisConnection);
     $redis->seedSortedSet('failed_jobs', [
@@ -185,6 +188,7 @@ it('retries unacknowledged targets after a mutation throws mid-chunk', function 
     expect(fn () => $action->processChunk())
         ->toThrow(RuntimeException::class, 'Redis write failed while scheduling retry.');
 
+    /** @var Connection $redis */
     $redis = app(RedisFactory::class)->connection('horizon');
     assert($redis instanceof BulkOperationSnapshotRedisConnection);
 
@@ -221,6 +225,7 @@ it('does not reschedule after a crash between successful dispatch and acknowledg
         ], JSON_THROW_ON_ERROR);
     });
 
+    /** @var Connection $redis */
     $redis = app(RedisFactory::class)->connection('horizon');
     assert($redis instanceof BulkOperationSnapshotRedisConnection);
     $redis->failZremRemaining = 1;

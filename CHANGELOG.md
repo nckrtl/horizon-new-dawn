@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Refresh Composer and Bun dependencies within the supported version ranges and rebuild the package assets.
+
+### Fixed
+
+- Keep Inertia asset versions in step with republished assets in long-lived processes on Laravel releases that cache the Vite manifest hash.
+
 ## [0.1.5] - 2026-07-30
 
 ### Fixed
